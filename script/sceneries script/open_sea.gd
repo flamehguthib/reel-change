@@ -124,7 +124,6 @@ extends Node2D
 func _ready() -> void:
 	%Boat.setup_boat_camera(camera_zoom, map_limits)
 	SoundManager.play_sfx("sea")
-	SoundManager.play_sfx("game_theme")
 	tree_exiting.connect(on_scene_left)
 
 	# Update camera zoom on window resize

@@ -205,6 +205,7 @@ position = Vector2(1563, 1391)
 scale = Vector2(9, 9)
 
 [node name="HUD" parent="." unique_id=1622611448 instance=ExtResource("4_06y86")]
+visible = false
 
 [node name="TaskSheetUI" parent="." unique_id=1015559653 instance=ExtResource("17_tasksheet")]
 
@@ -229,6 +230,7 @@ position = Vector2(269, 328)
 shape = SubResource("RectangleShape2D_nleqy")
 
 [node name="SailPrompt" type="AnimatedSprite2D" parent="OpenSea" unique_id=227159988]
+visible = false
 position = Vector2(229.99927, 31.999878)
 scale = Vector2(0.1, 0.1)
 sprite_frames = ExtResource("22_xmf87")
@@ -277,6 +279,11 @@ position = Vector2(5915, 1803)
 position = Vector2(641, -29)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_5mlg0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=391171514]
+position = Vector2(3088, 869)
+limit_left = 6500
+limit_top = 2150
 
 [connection signal="tree_entered" from="." to="Fisherman" method="_on_open_sea_tree_entered"]
 [connection signal="tree_exiting" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_tree_exiting"]

@@ -31,7 +31,7 @@ func start_lightning_loop() -> void:
 func flash_screen(peak_opacity: float) -> void:
 	# Instantly pop to white opacity
 	color.a = peak_opacity
-	
+	SoundManager.play_sfx("thunder")
 	# Smoothly fade back down to transparent (Alpha = 0)
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "color:a", 0.0, flash_fade_duration)\

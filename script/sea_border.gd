@@ -27,7 +27,7 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	# Show prompt
 	if sail_prompt != null:
-		sail_prompt.visible = true
+		sail_prompt.visible = false
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("boats"):

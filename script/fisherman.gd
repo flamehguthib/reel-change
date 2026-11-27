@@ -540,35 +540,10 @@ func _on_fish_bar_finished(caught: bool) -> void:
 		start_reel()
 
 func _on_fish_bite() -> void:
-	current_fish_species = GameState.roll_species_for_zone(global_position.x)
-	%Ripple.play("splash")
-	if has_node("warneng"):
-		$warneng.visible = true
-	SoundManager.play_sfx("alert")
-	var timer = get_tree().create_timer(0.5)
-	if timer != null:
-		await timer.timeout
-	if not is_instance_valid(self) or not is_inside_tree():
-		return
-	if has_node("warneng"):
-		$warneng.visible = false 
-	
-	spawn_fish_bar()
+	pass
 
 func _on_fish_missed() -> void:
-	print("Fish escaped before minigame")
-	show_message("Fish escaped!", Color(1.0, 0.0, 0.0), 36)
-	current_fish_species = {}
-	if state == "fish" and fish_bar_instance == null:
-		SoundManager.play_sfx("cast")
-		$Player.play("hook")
-		$FishingRod.play("hook")
-		if $Player.flip_h == false:
-			$AnimationPlayer.play("cast_pos")
-		elif $Player.flip_h == true:
-			$AnimationPlayer.play("invert_cast_pos")
-		state = "hook"
-		start_reel()
+	pass
 
 func kill_fishing_bob():
 	if fishing_bob != null:

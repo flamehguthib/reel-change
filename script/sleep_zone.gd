@@ -40,13 +40,13 @@ func _perform_sleep() -> void:
 
 	is_sleeping = false
 	if player_in_range != null and sleep_label != null:
-		sleep_label.visible = true
+		sleep_label.visible = false
 
 func _on_interaction_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.name.to_lower() == "fisherman":
 		player_in_range = body as CharacterBody2D
 		if sleep_label and not is_sleeping:
-			sleep_label.visible = true
+			sleep_label.visible = false
 		print("Press E to sleep")
 
 func _on_interaction_area_body_exited(body: Node2D) -> void:

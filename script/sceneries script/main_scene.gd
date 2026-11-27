@@ -10,7 +10,6 @@ func _ready() -> void:
 	%Spawn.setup_player_camera(camera_zoom, map_limits)
 	%Boat.setup_boat_camera(Vector2(0.7, 0.7), map_limits)
 	SoundManager.play_sfx("beach")
-	SoundManager.play_sfx("game_theme")
 	tree_exiting.connect(on_scene_left)
 
 	# Setup Task Sheet UI

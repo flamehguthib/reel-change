@@ -17,6 +17,9 @@ const SFX = {
 	"main_menu": preload("res://assets/sfx/main_menu.mp3"),
 	"game_theme": preload("res://assets/sfx/game_theme.mp3"),
 	"engine_break": preload("res://assets/sfx/engine_break.mp3"),
+	"thunder": preload("res://assets/sfx/thunder.mp3"),
+	"rain": preload("res://assets/sfx/rain.mp3"),
+	"rain_storm": preload("res://assets/sfx/rain(storm).mp3")
 }
 
 var active_sfx: Dictionary = {}
@@ -40,7 +43,8 @@ func play_sfx(sound_name):
 		sfx_player.volume_db = -20
 	if sound_name == "engine_break":
 		sfx_player.volume_db = 5
-		
+	if sound_name == "rain_storm":
+		sfx_player.volume_db = 10
 	sfx_player.stream = SFX[sound_name]
 	add_child(sfx_player)
 	

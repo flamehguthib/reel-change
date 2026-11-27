@@ -55,10 +55,10 @@ const TAHONG_BAIT_COST: int = 35 # Pack of 3
 var active_contract: Dictionary = {}
 
 # Energy system
-var fishing_energy_cost: int = 10
+var fishing_energy_cost: int = 0
 
 # Gas system
-var gas_cost_to_opensea: int = 1
+var gas_cost_to_opensea: int = 0
 var gas_refuel_cost: int = 45  # Coins per refuel purchase
 var gas_refuel_amount: int = 1  # Gas units per refuel
 
