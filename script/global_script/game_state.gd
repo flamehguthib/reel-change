@@ -165,12 +165,11 @@ func _ready() -> void:
 		print("Talipapa test state enabled: 3 fish on hand")
 
 func update_time() -> void:
-	current_time_index += 1
-
-	if current_time_index >= TIME_SEQUENCE.size():
-		current_time_index = 0
-		advance_day()
-
+	if current_time_index == 2:
+		current_time_index = 2
+	else: 
+		current_time_index += 1
+	
 func advance_day() -> void:
 	"""Move to next day. If max days reached, trigger end condition."""
 	if current_day < max_days:
@@ -290,7 +289,10 @@ func sleep_until_morning() -> Dictionary:
 	"""Sleep to next day, deduct daily family expense, and fully recover energy.
 	Returns a ledger dictionary for the new receipt-style DaySummaryUI."""
 	if not current_energy >= 100:
-		current_energy += 45
+		if not current_energy + 45 >= 100:
+			current_energy += 45
+		else:
+			current_energy += 100 - current_energy
 
 	# Deduct family daily expenses (rice, food, electricity)
 	var expense := DAILY_FAMILY_EXPENSE
