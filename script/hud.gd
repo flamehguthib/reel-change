@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+# HUD overlay: displays day/time, energy, gas, money, bait hotbar, and location info
+
 # ── Time Cycle Sprite Sheet ──────────────────────────────────────────
 const TIMECYCLE_SHEET: CompressedTexture2D = preload("res://assets/ui/timecycle.png")
 const TIMECYCLE_FRAME_W: float = 128.0
