@@ -39,6 +39,7 @@ script = ExtResource("1_ob00f")
 cog_texture = ExtResource("2_6cq4k")
 
 [node name="Panel" type="PanelContainer" parent="CenterContainer2/VBoxContainer" unique_id=1725224565]
+visible = false
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 

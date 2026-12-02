@@ -281,9 +281,14 @@ rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_5mlg0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=391171514]
-position = Vector2(3088, 869)
-limit_left = 6500
-limit_top = 2150
+process_priority = 1
+position = Vector2(3569, 998)
+scale = Vector2(0.5, 0.5)
+zoom = Vector2(0.5, 0.5)
+limit_left = 0
+limit_top = 0
+limit_right = 6500
+limit_bottom = 2150
 
 [connection signal="tree_entered" from="." to="Fisherman" method="_on_open_sea_tree_entered"]
 [connection signal="tree_exiting" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_tree_exiting"]

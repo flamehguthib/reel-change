@@ -1,12 +1,12 @@
 extends ColorRect
 
 @export_group("Timing Settings")
-@export var min_wait_time: float = 2.0   ## Minimum seconds between strikes
-@export var max_wait_time: float = 7.0   ## Maximum seconds between strikes
+@export var min_wait_time: float = 1.0   ## Minimum seconds between strikes
+@export var max_wait_time: float = 3.0 ## Maximum seconds between strikes
 @export var flash_fade_duration: float = 0.2 ## Seconds it takes for a flash to fade out
 
 @export_group("Double Flash (Flicker)")
-@export var double_strike_chance: float = 0.45 ## 45% chance to hit a second quick flicker
+@export var double_strike_chance: float = 0.50 ## 45% chance to hit a second quick flicker
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	color.a = 0.0
@@ -31,7 +31,6 @@ func start_lightning_loop() -> void:
 func flash_screen(peak_opacity: float) -> void:
 	# Instantly pop to white opacity
 	color.a = peak_opacity
-	SoundManager.play_sfx("thunder")
 	# Smoothly fade back down to transparent (Alpha = 0)
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "color:a", 0.0, flash_fade_duration)\
@@ -43,4 +42,4 @@ func flash_screen(peak_opacity: float) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	start_lightning_loop()

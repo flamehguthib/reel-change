@@ -526,7 +526,7 @@ func _on_fish_bar_finished(caught: bool) -> void:
 			GameState.add_fish_to_inventory(fish_id)
 		var species_name: String = current_fish_species.get("name", "Fish")
 		var species_weight: String = str(current_fish_species.get("weight", 0))
-		show_message("Caught %s (%skg)!" % [species_name, species_weight], Color(0.4, 1.0, 0.5), 36)
+		show_message("Caught %s (%skg)!" % [species_name, species_weight], Color(1.0, 1.0, 1.0), 36)
 	current_fish_species = {}
 	if state == "fish":
 		SoundManager.play_sfx("cast")
@@ -540,10 +540,34 @@ func _on_fish_bar_finished(caught: bool) -> void:
 		start_reel()
 
 func _on_fish_bite() -> void:
-	pass
+	current_fish_species = GameState.roll_species_for_zone(global_position.x)
+	%Ripple.play("splash")
+	if has_node("warneng"):
+		$warneng.visible = true
+	var timer = get_tree().create_timer(1.0)
+	if timer != null:
+		await timer.timeout
+	if not is_instance_valid(self) or not is_inside_tree():
+		return
+	if has_node("warneng"):
+		$warneng.visible = false
+		
+	spawn_fish_bar()
 
 func _on_fish_missed() -> void:
-	pass
+	print("Fish escaped before minigame")
+	show_message("Fish escaped!", Color(1.0, 0.0, 0.0), 36)
+	current_fish_species = {}
+	if state == "fish" and fish_bar_instance == null:
+		SoundManager.play_sfx("cast")
+		$Player.play("hook")
+		$FishingRod.play("hook")
+		if $Player.flip_h == false:
+			$AnimationPlayer.play("cast_pos")
+		elif $Player.flip_h == true:
+			$AnimationPlayer.play("invert_cast_pos")
+		state = "hook"
+		start_reel()
 
 func kill_fishing_bob():
 	if fishing_bob != null:
@@ -572,6 +596,8 @@ func show_message(text: String, color: Color = Color(1, 1, 1), font_size: int = 
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_font_override("font", font)
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color("#1a1a1a"))
 	label.modulate = Color(1, 1, 1, 0)
 	var tween = create_tween()
 	tween.tween_property(label, "modulate:a", 1.0, 0.15)
