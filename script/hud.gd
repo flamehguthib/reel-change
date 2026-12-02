@@ -22,6 +22,9 @@ var _last_time_index: int = -1
 @onready var time_cycle_icon: TextureRect = get_node_or_null("TimeVBox/TimeCycleIcon") as TextureRect
 @onready var time_cycle_label: Label = get_node_or_null("TimeVBox/TimeCycleLabel") as Label
 
+# ── Day Counter ────────────────────────────────────────────────────
+@onready var day_counter_label: Label = get_node_or_null("TimeVBox/DayCounterLabel") as Label
+
 # ── Bait Hotbar References ───────────────────────────────────────────
 @onready var slot_kawil: TextureButton = get_node_or_null("BaitHotbar/SlotKawil") as TextureButton
 @onready var count_kawil: Label = get_node_or_null("BaitHotbar/SlotKawil/Count") as Label
@@ -76,8 +79,8 @@ func _process(_delta: float) -> void:
 			GameState.weather
 		]
 
-	# ── Time Cycle Sprite ─────────────────────────────────────────────
-	_apply_timecycle_display()
+	if day_counter_label != null:
+		day_counter_label.text = "Day %d" % [GameState.current_day]
 
 	if time_label != null:
 		var player_node: Node2D = get_tree().get_first_node_in_group("Player") as Node2D
@@ -172,8 +175,6 @@ func _process(_delta: float) -> void:
 	if gas_bar != null:
 		gas_bar.max_value = GameState.max_gas
 		gas_bar.value = GameState.current_gas
-
-# ── Time Cycle Helpers ───────────────────────────────────────────────
 
 func _apply_timecycle_display() -> void:
 	if _timecycle_atlases.is_empty():

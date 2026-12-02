@@ -46,6 +46,9 @@ var mounted_boat: CharacterBody2D = null
 var board_interact_distance = 120.0
 const FISH_BAR_OFFSET_RIGHT = Vector2(112.0, 18.0)
 const FISH_BAR_OFFSET_LEFT := Vector2(-176.0, 18.0)
+var energy_bar: Control = null
+var energy_fill_rect: ColorRect = null
+var energy_bar_timer: Timer = null
 
 @onready var body_collision_shape: CollisionShape2D = $CollisionShape2D
 var can_play_footsteps = false
@@ -53,6 +56,15 @@ var can_play_footsteps = false
 func _ready() -> void:
 	reset_spawn_audio()
 	$Player.connect("animation_finished", Callable(self, "on_casting_finished"))
+	
+	# Create Energy Bar
+	_create_energy_bar()
+	
+	# Connect to GameState signals
+	GameState.casting_started.connect(_on_casting_started)
+	GameState.casting_ended.connect(_on_casting_ended)
+	GameState.energy_changed.connect(_on_energy_changed)
+	
 	# Auto-mount on boat when in OpenSea scene
 	if get_tree().current_scene.name == "OpenSea":
 		await get_tree().process_frame  # Wait one frame for boat to initialize
@@ -334,13 +346,16 @@ func get_charge_ratio():
 	return clamp(charge_time / max_charge_time, 0.0, 1.0)
 	
 func start_cast():
+	GameState.start_casting()
 	cast_visual_state = CAST_THROWING
 	cast_distance = 0.0
 	cast_direction = -1 if $Player.flip_h else 1
 	actual_cast_distance = calculate_cast_collision()
-	
+
+
 
 func start_reel():
+	GameState.end_casting()
 	if cast_visual_state != CAST_IDLE:
 		cast_visual_state = CAST_RETRACTING
 
@@ -625,3 +640,108 @@ func reset_spawn_audio() -> void:
 	can_play_footsteps = false
 	await get_tree().create_timer(0.15).timeout
 	can_play_footsteps = true
+
+# ============================================================
+# ENERGY BAR
+# ============================================================
+
+func _create_energy_bar() -> void:
+	# Create a hidden 2s timer for the "disappear after cast" delay
+	energy_bar_timer = Timer.new()
+	energy_bar_timer.wait_time = 2.0
+	energy_bar_timer.one_shot = true
+	energy_bar_timer.timeout.connect(_on_energy_bar_timer_timeout)
+	add_child(energy_bar_timer)
+
+	# Container for the bar
+	energy_bar = Control.new()
+	energy_bar.size = Vector2(18, 80)
+	energy_bar.position = Vector2(45, -50)
+	energy_bar.visible = false
+	energy_bar.z_index = 100  # Draw above sprites
+	energy_bar.modulate.a = 0.0
+
+	# Rounded corners via StyleBoxFlat
+	var style_box := StyleBoxFlat.new()
+	style_box.bg_color = Color(0.1, 0.1, 0.15, 0.9)
+	style_box.set_corner_radius_all(4.0)
+	style_box.content_margin_left = 2.0
+	style_box.content_margin_right = 2.0
+	style_box.content_margin_top = 2.0
+	style_box.content_margin_bottom = 2.0
+	energy_bar.add_theme_stylebox_override("background", style_box)
+
+	# Grey track — shows the full bar length so you can see consumption clearly
+	var track_rect := ColorRect.new()
+	track_rect.name = "Track"
+	track_rect.position = Vector2(2, 2)
+	track_rect.size = Vector2(14, 76)
+	track_rect.color = Color(0.3, 0.3, 0.35, 0.8)  # Medium grey
+	energy_bar.add_child(track_rect)
+
+	# Fill rect — colored portion on top of the track (added last = front)
+	energy_fill_rect = ColorRect.new()
+	energy_fill_rect.name = "Fill"
+	energy_fill_rect.position = Vector2(2, 2)
+	energy_fill_rect.size = Vector2(14, 76)
+	energy_fill_rect.color = Color(0.95, 0.7, 0.2, 1.0)
+	energy_bar.add_child(energy_fill_rect)
+
+	add_child(energy_bar)
+	_update_energy_bar_visual(GameState.current_energy)
+
+func _on_casting_started() -> void:
+	if energy_bar:
+		energy_bar.visible = true
+		_update_energy_bar_visual(GameState.current_energy)
+		# Fade in animation
+		var tween = create_tween()
+		tween.tween_property(energy_bar, "modulate:a", 1.0, 0.3)
+		energy_bar.modulate.a = 0.0
+		energy_bar_timer.start()  # Hide after 2s from start
+		# Pulse effect while active
+		_start_pulse()
+
+func _start_pulse() -> void:
+	if not is_instance_valid(energy_bar):
+		return
+	var tween = create_tween()
+	tween.set_loops()
+	tween.tween_property(energy_bar, "modulate:a", 0.7, 0.4)
+	tween.tween_property(energy_bar, "modulate:a", 1.0, 0.4)
+
+func _on_casting_ended() -> void:
+	pass  # Timer handles hiding on its own
+
+func _on_energy_bar_timer_timeout() -> void:
+	if energy_bar:
+		# Fade out animation
+		var tween = create_tween()
+		tween.tween_property(energy_bar, "modulate:a", 0.0, 0.3)
+		await tween.finished
+		if is_instance_valid(energy_bar):
+			energy_bar.visible = false
+
+func _update_energy_bar_visual(current: int) -> void:
+	if not energy_fill_rect:
+		return
+	var percent := float(current) / float(GameState.max_energy)
+	percent = clamp(percent, 0.0, 1.0)
+	# Use explicit positioning for top-down drain
+	var bar_height := 76.0
+	var bar_width := 14.0
+	energy_fill_rect.size.y = bar_height * percent
+	energy_fill_rect.position.y = bar_height - (bar_height * percent) + 2.0  # +2 for margin
+	energy_fill_rect.size.x = bar_width
+	# Color based on level
+	var new_color: Color
+	if percent > 0.6:
+		new_color = Color(0.2, 0.9, 0.45, 1.0)
+	elif percent > 0.3:
+		new_color = Color(0.95, 0.7, 0.2, 1.0)
+	else:
+		new_color = Color(0.95, 0.2, 0.2, 1.0)
+	energy_fill_rect.color = new_color
+
+func _on_energy_changed(current: int) -> void:
+	_update_energy_bar_visual(current)

@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://jvh23bae5s2w" path="res://assets/fisherman/ripple/splash.png" id="10_ptl4r"]
 [ext_resource type="Texture2D" uid="uid://bknut2vyyx0qp" path="res://assets/ui/warneng.png" id="10_rhwrs"]
 [ext_resource type="Script" uid="uid://qteud7dilq55" path="res://script/player_script/area_2d.gd" id="11_area2d"]
+[ext_resource type="PackedScene" uid="uid://energybar123" path="res://scenes/Fisherman/energy_bar.tscn" id="12_energy"]
+[ext_resource type="Script" uid="uid://ebscript456" path="res://script/fisherman/energy_bar.gd" id="13_energy"]
+[ext_resource type="PackedScene" uid="uid://energybarv2001" path="res://scenes/Fisherman/energy_bar_v2.tscn" id="14_energyv2"]
 
 [sub_resource type="Animation" id="Animation_e7hpt"]
 length = 0.001

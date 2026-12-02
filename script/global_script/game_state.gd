@@ -1,5 +1,9 @@
 extends Node
 
+signal casting_started
+signal casting_ended
+signal energy_changed(new_energy: int)
+
 #signals
 signal weather_change (new_weather: String)
 #scene load
@@ -388,6 +392,7 @@ func spend_energy(amount: int) -> bool:
 	"""Attempt to spend energy. Returns true if successful."""
 	if current_energy >= amount:
 		current_energy -= amount
+		energy_changed.emit(current_energy)
 		return true
 	return false
 
@@ -776,3 +781,9 @@ func _build_expenses_array() -> Array:
 	if daily_expense_breakdown.family > 0:
 		expenses.append({"label": "Family", "amount": daily_expense_breakdown.family})
 	return expenses
+
+func start_casting() -> void:
+	casting_started.emit()
+
+func end_casting() -> void:
+	casting_ended.emit()
