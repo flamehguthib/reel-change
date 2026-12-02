@@ -31,13 +31,15 @@ func _perform_sleep() -> void:
 
 	# Show new receipt-style Day Summary
 	var summary_scene = load("res://scenes/ui/DaySummaryUI.tscn")
-	if summary_scene:
+	if summary_scene and GameState.current_day < 7:
 		var summary_instance = summary_scene.instantiate()
 		get_tree().root.add_child(summary_instance)
 		summary_instance.show_summary(ledger)
 		# Wait for the user to click "NEXT DAY >>"
 		await summary_instance.next_day_pressed
-
+	else:
+		GameState.advance_day()
+		
 	is_sleeping = false
 	if player_in_range != null and sleep_label != null:
 		sleep_label.visible = true
