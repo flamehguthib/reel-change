@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bjt0nh5gjt3x0" path="res://assets/graduation_kid/graduation_kid.png" id="3_humpp"]
 [ext_resource type="Script" uid="uid://vjxxghcpj0uo" path="res://script/dialogue_box.gd" id="4_sxxsh"]
 [ext_resource type="FontFile" uid="uid://vwappabsrekd" path="res://fishing_game_assets/ari-w9500-condensed-bold.ttf" id="4_xfc8j"]
+[ext_resource type="AudioStream" uid="uid://g3tivj46mu2j" path="res://assets/audiomass-output.mp3" id="6_n1s74"]
+[ext_resource type="Texture2D" uid="uid://0hndur4jgfhy" path="res://assets/graduation_kid/gift.png" id="6_olkpf"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_olkpf"]
 
@@ -79,19 +81,21 @@ animations = [{
 libraries/ = SubResource("AnimationLibrary_olkpf")
 
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=249460268]
-modulate = Color(0.44313726, 0.44313726, 0.44313726, 1)
+modulate = Color(0.63375676, 0.63375676, 0.6337569, 1)
 position = Vector2(674.9999, 619.0125)
 scale = Vector2(0.33006537, 0.4354283)
 sprite_frames = SubResource("SpriteFrames_3s4kw")
 autoplay = "default"
 
 [node name="fisherman" type="AnimatedSprite2D" parent="." unique_id=1684690908]
+z_index = 2
 position = Vector2(448.37744, 606.29456)
 scale = Vector2(3.4577012, 3.5047505)
 sprite_frames = SubResource("SpriteFrames_humpp")
 
 [node name="daughter" type="Sprite2D" parent="." unique_id=671672028]
 modulate = Color(0.77532816, 0.77532816, 0.77532816, 1)
+z_index = 2
 position = Vector2(924.99994, 703)
 scale = Vector2(3.05, 3.178)
 texture = ExtResource("3_humpp")
@@ -100,7 +104,20 @@ flip_h = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=771599069]
 position = Vector2(641, 535)
 
+[node name="GiftImage" type="TextureRect" parent="." unique_id=395595904]
+visible = false
+z_index = 4
+offset_left = 535.0
+offset_top = 401.0
+offset_right = 851.0
+offset_bottom = 675.0
+mouse_filter = 2
+texture = ExtResource("6_olkpf")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="DialogueBox" type="ColorRect" parent="." unique_id=239207184]
+z_index = 5
 offset_left = 296.0
 offset_top = 735.0
 offset_right = 1039.0
@@ -116,13 +133,14 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -312.5
-offset_top = -34.0
+offset_top = -36.0
 offset_right = 312.5
-offset_bottom = 109.0
+offset_bottom = 107.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("4_xfc8j")
 theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
@@ -142,7 +160,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_xfc8j")
 theme_override_font_sizes/font_size = 20
-text = "Press ENTER to continue"
+text = "Press ENTER / SPACE to continue"
 horizontal_alignment = 1
 
 [node name="ColorRect" type="ColorRect" parent="DialogueBox" unique_id=183595938]
@@ -182,8 +200,13 @@ theme_override_font_sizes/font_size = 34
 text = "Angela"
 horizontal_alignment = 2
 
+[node name="DialogueVoice" type="AudioStreamPlayer" parent="DialogueBox" unique_id=98290320]
+stream = ExtResource("6_n1s74")
+volume_db = -12.0
+
 [node name="FadeOverlay" type="ColorRect" parent="." unique_id=721825469]
 modulate = Color(1, 1, 1, 0)
+z_index = 6
 offset_left = -340.0
 offset_top = -54.0
 offset_right = 1688.0
