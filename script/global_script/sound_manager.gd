@@ -10,6 +10,9 @@ const SFX = {
 	"select": preload("res://assets/sfx/select.mp3"),
 	"alert": preload("res://assets/sfx/alert.wav"),
 	"bait": preload("res://assets/sfx/fish_bait.mp3"),
+	"rain": preload("res://assets/sfx/rain.mp3"),
+	"storm": preload("res://assets/sfx/storm.mp3"),
+	"thunder": preload("res://assets/sfx/lightning_strike.mp3"),
 	#background
 	"sea": preload("res://assets/sfx/sea_waves.mp3"),
 	"beach": preload("res://assets/sfx/beach.mp3"),
