@@ -17,6 +17,7 @@ const COLOR_LOSS := Color(0.75, 0.16, 0.16, 1.0)
 
 
 func _ready() -> void:
+	SoundManager.disable_weather_sounds()
 	continue_button.pressed.connect(func() -> void:
 		next_day_pressed.emit()
 		get_tree().change_scene_to_file(
@@ -25,7 +26,6 @@ func _ready() -> void:
 		hide()
 		
 	)
-
 
 func show_summary(ledger: Dictionary) -> void:
 	show()

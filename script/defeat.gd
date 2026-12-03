@@ -34,6 +34,7 @@ var typing := false
 var character_timer := 0.0
 
 func _ready() -> void:
+	SoundManager.disable_weather_sounds()
 	dialogue_voice.finished.connect(_on_dialogue_voice_finished)
 	
 	# Start with a completely black screen

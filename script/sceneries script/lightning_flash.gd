@@ -42,6 +42,7 @@ func _process(delta: float) -> void:
 			_wait_timer = randf_range(min_wait_time, max_wait_time)
 		else:
 			_trigger_flash(randf_range(0.7, 1.0))
+			play_thunder_delayed()
 			if randf() < double_strike_chance:
 				_pending_double_flash = true
 				_wait_timer = randf_range(0.05, 0.12)
@@ -52,3 +53,10 @@ func _trigger_flash(peak_opacity: float) -> void:
 	_peak_opacity = peak_opacity
 	_flash_timer = flash_fade_duration
 	color.a = peak_opacity
+
+func play_thunder_delayed() -> void:
+	await get_tree().create_timer(3.0, false).timeout
+
+	# Only play thunder if the weather is still stormy
+	if is_inside_tree() and GameState.weather == "Storm":
+		SoundManager.play_sfx("thunder")

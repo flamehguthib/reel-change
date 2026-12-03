@@ -10,6 +10,9 @@ const SFX = {
 	"select": preload("res://assets/sfx/select.mp3"),
 	"alert": preload("res://assets/sfx/alert.wav"),
 	"bait": preload("res://assets/sfx/fish_bait.mp3"),
+	"rain": preload("res://assets/sfx/rain.mp3"),
+	"storm": preload("res://assets/sfx/storm.mp3"),
+	"thunder": preload("res://assets/sfx/lightning_strike.mp3"),
 	#background
 	"sea": preload("res://assets/sfx/sea_waves.mp3"),
 	"beach": preload("res://assets/sfx/beach.mp3"),
@@ -20,6 +23,7 @@ const SFX = {
 }
 
 var active_sfx: Dictionary = {}
+var weather_sounds_enabled: bool = true
 
 func play_sfx(sound_name):
 	if not SFX.has(sound_name):
@@ -76,5 +80,14 @@ func is_sfx_playing(sound_name: String) -> bool:
 		return is_instance_valid(active_sfx[sound_name][0])
 	return false
 	
-
+func stop_weather_sounds() -> void:
+	stop_sfx("rain")
+	stop_sfx("storm")
+	stop_sfx("thunder")
 	
+func disable_weather_sounds() -> void:
+	weather_sounds_enabled = false
+	stop_weather_sounds()
+
+func enable_weather_sounds() -> void:
+	weather_sounds_enabled = true
