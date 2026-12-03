@@ -314,11 +314,7 @@ func switch_bait(bait_type: String) -> bool:
 func sleep_until_morning() -> Dictionary:
 	"""Sleep to next day, deduct daily family expense, and fully recover energy.
 	Returns a ledger dictionary for the new receipt-style DaySummaryUI."""
-	if not current_energy >= 100:
-		if not current_energy + 45 >= 100:
-			current_energy += 45
-		else:
-			current_energy += 100 - current_energy
+	current_energy = 100
 
 	# Deduct family daily expenses (rice, food, electricity)
 	var expense := DAILY_FAMILY_EXPENSE

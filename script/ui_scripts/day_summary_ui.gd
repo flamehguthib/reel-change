@@ -19,7 +19,11 @@ const COLOR_LOSS := Color(0.75, 0.16, 0.16, 1.0)
 func _ready() -> void:
 	continue_button.pressed.connect(func() -> void:
 		next_day_pressed.emit()
+		get_tree().change_scene_to_file(
+    		"res://scenes/ui/opening_cutscene.tscn"
+		)
 		hide()
+		
 	)
 
 
