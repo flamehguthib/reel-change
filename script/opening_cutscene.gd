@@ -1,5 +1,6 @@
 extends ColorRect
 
+
 @onready var dialogue_text: RichTextLabel = $DialogueText
 @onready var continue_prompt: Label = $ContinuePrompt
 @onready var fade_overlay: ColorRect = get_parent().get_node("FadeOverlay") as ColorRect
@@ -12,15 +13,59 @@ var scene_loading := false
 
 var ending := false
 
-var dialogue_lines = [
-	"Panibagong araw, panibagong pagkakataong kumita.",
-	"Naku! Muntik ko nang makalimutan!",
-	"[color=red]Pitong araw[/color] na lang bago ang [color=red]graduation[/color] ng anak ko!",
-	"Sa pagkakataong ito, kailangan kong bilhan siya ng regalo. Nangako naman ako...",
-	"Kailangan kong magmadali at makaipon ng [color=red]dalawang libo't limang daang piso[/color] para makabili ng magugustuhan niya.",
-    "Pwede kong [color=yellow]ibenta ang mga huli ko[/color] sa [color=yellow]talipapa[/color] sa kaliwa ko."
-]
+var daily_dialogues: Dictionary = {
+	1: [
+		"DAY 1:Panibagong araw, panibagong pagkakataong kumita.",
+		"Naku! Muntik ko nang makalimutan!",
+		"[color=red]Pitong araw[/color] na lang bago ang [color=red]graduation[/color] ng anak ko!",
+		"Sa pagkakataong ito, kailangan kong bilhan siya ng regalo. Nangako naman ako...",
+		"Kailangan kong magmadali at makaipon ng [color=red]dalawang libo't limang daang piso[/color] para makabili ng magugustuhan niya.",
+        "Pwede kong [color=yellow]ibenta ang mga huli ko[/color] sa [color=yellow]talipapa[/color] sa kaliwa ko."
+	],
 
+	2: [
+		"DAY 2:Panibagong araw na naman. Kailangan kong magpatuloy sa paghahanapbuhay para sa [color=red]regalo[/color] ni Angela.",
+		"Ay oo nga pala! Binigyan ako ng talipapa ng [color=yellow]listahan[/color] ng mga isdang kailangan kong ihatid.",
+		"Kung matutupad ko ang mga kahilingan nila, maaari rin akong [color=yellow]kumita[/color] ng dagdag na pera.",
+		"Kailangan ko lang siguraduhing maibibigay ko ang mga isdang kailangan nila.",
+    	"Sige, kailangan ko nang magsimula. Marami pa akong kailangang gawin."
+	],
+
+	3: [
+		"DAY 3:Ikatlong araw na. Kailangan kong mas pagbutihin ang pangingisda.",
+		"Dapat kong bantayan ang aking [color=yellow]panggatong[/color] at siguraduhing may sapat akong panggastos.",
+		"Hindi pwedeng basta-basta gumastos.",
+        "Sana ay sapat ang maging huli ko ngayong araw."
+	],
+
+	4: [
+		"DAY 4:[color=red]Apat na araw na lang[/color] bago ang graduation ni Angela.",
+		"Kailangan kong sulitin ang bawat pagkakataong kumita.",
+		"Kung may matira akong pera, baka may mabili ako sa talipapa na makakatulong sa pangingisda.",
+        "Hindi pa ako pwedeng sumuko."
+	],
+
+	5: [
+		"DAY 5:[color=red]Ikalimang araw na[/color]. Unti-unti nang nauubos ang oras ko.",
+		"Kung may mga [color=yellow]natitira pang kahilingan[/color] sa listahan, makakatulong kung matatapos ko ang mga iyon.",
+        "Bawat pisong maiipon ko ay mahalaga para sa regalo ni Angela."
+	],
+
+	6: [
+		"DAY 6:Dalawang araw na lang bago ang graduation ni Angela.",
+		"Malapit na akong matapos, pero hindi pa ako pwedeng magpahinga.",
+        "Kailangan kong gawin ang lahat ng makakaya ko habang may oras pa."
+	],
+
+	7: [
+		"DAY 7:Ito na ang huling araw bago ang graduation ni Angela.",
+		"Ito na ang huling pagkakataon kong makaipon para sa regalo niya.",
+		"Kailangan kong ibigay ang lahat ng makakaya ko ngayon.",
+        "Para sa anak ko, kakayanin ko ito."
+	]
+}
+
+var dialogue_lines: Array = []
 var current_line := 0
 var typing := false
 
@@ -31,6 +76,14 @@ var character_timer := 0.0
 
 func _ready() -> void:
 	preload_main_scene()
+	
+	# Select dialogue based on the current day
+	load_daily_dialogue()
+	
+	if GameState.current_day >= 8:
+		finish_cutscene()
+		return
+	
 	dialogue_voice.finished.connect(_on_dialogue_voice_finished)
 	
 	# Start with a completely black screen
@@ -50,6 +103,20 @@ func _ready() -> void:
 	continue_prompt.hide()
 	show_dialogue()
 
+func load_daily_dialogue() -> void:
+	var day: int = GameState.current_day
+
+	# Only play the opening cutscene during playable days
+	if day >= 8:
+		print("Final day reached. Skipping opening cutscene.")
+		return
+
+	if daily_dialogues.has(day):
+		dialogue_lines = daily_dialogues[day]
+	else:
+		dialogue_lines = daily_dialogues[7]
+
+	print("Opening cutscene: Day ", day)
 
 func _process(delta: float) -> void:
 	if typing:
