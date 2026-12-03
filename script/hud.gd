@@ -9,7 +9,8 @@ const TIMECYCLE_FRAME_H: float = 128.0
 
 var _timecycle_atlases: Array[AtlasTexture] = []
 var _last_time_index: int = -1
-
+#---Font---
+var font = preload("res://fishing_game_assets/ari-w9500-condensed-bold.ttf")
 # ── Node References ──────────────────────────────────────────────────
 @onready var day_label: Label = get_node_or_null("TopBar/Stats/DayLabel") as Label
 @onready var time_label: Label = get_node_or_null("TopBar/Stats/TimeLabel") as Label
@@ -20,9 +21,8 @@ var _last_time_index: int = -1
 @onready var money_label: Label = (get_node_or_null("MoneyPanel/MoneyLabel") if get_node_or_null("MoneyPanel/MoneyLabel") != null else get_node_or_null("TopBar/Stats/MoneyLabel")) as Label
 @onready var goal_label: Label = get_node_or_null("TopBar/Stats/GoalLabel") as Label
 @onready var fish_inventory_label: Label = get_node_or_null("TopBar/Stats/FishInventoryLabel") as Label
-@onready var weather_label: Label = get_node_or_null("TopBar/Stats/WeatherLabel") as Label
+@onready var weather_label: Label = get_node_or_null("TimeVBox/WeatherLabel") as Label
 @onready var time_cycle_icon: TextureRect = get_node_or_null("TimeVBox/TimeCycleIcon") as TextureRect
-@onready var time_cycle_label: Label = get_node_or_null("TimeVBox/TimeCycleLabel") as Label
 @onready var day_cycle_label: Label = get_node_or_null("TimeVBox/DayCycleLabel") as Label
 # ── Bait Hotbar References ───────────────────────────────────────────
 @onready var slot_kawil: TextureButton = get_node_or_null("BaitHotbar/SlotKawil") as TextureButton
@@ -129,30 +129,6 @@ func _process(_delta: float) -> void:
 		else:
 			fish_inventory_label.text = "Fish Stock: %d fish (P%d)" % [GameState.get_fish_inventory_count(), GameState.get_fish_inventory_value()]
 
-	if weather_label != null:
-		var player_node: Node2D = get_tree().get_first_node_in_group("Player") as Node2D
-		var nav_hint := ""
-		if player_node != null:
-			var scene_name := get_tree().current_scene.name
-			if scene_name == "OpenSea":
-				var dist_to_port: int = int(player_node.global_position.x)
-				var gas_status := ""
-				if GameState.current_gas <= 0:
-					if GameState.current_energy <= 0:
-						gas_status = " [🛑 EXHAUSTED! Cannot Row | Press T for Tow Rescue]"
-					else:
-						gas_status = " [⚠️ SAGWAN: Rowing Drains Energy! | Press T for Tow]"
-				nav_hint = "  |  ⬅ Port: %dm%s" % [dist_to_port, gas_status]
-			elif scene_name == "main_scene":
-				var px: float = player_node.global_position.x
-				if px < 800:
-					nav_hint = "  |  Nav: 🏠 Sleep Zone [Here]  ➡ Talipapa / Sea"
-				elif px > 3000:
-					nav_hint = "  |  Nav: ⬅ Sleep Zone / Talipapa  🌊 Open Sea Border [Here]"
-				else:
-					nav_hint = "  |  Nav: ⬅ Sleep Zone  🏪 Talipapa  ➡ Open Sea"
-		weather_label.text = "Bag: %d fish (₱%d value)%s" % [GameState.get_fish_inventory_count(), GameState.get_fish_inventory_value(), nav_hint]
-
 	if energy_label != null:
 		energy_label.text = "%d / %d" % [GameState.current_energy, GameState.max_energy]
 		if GameState.current_energy < 20:
@@ -187,7 +163,9 @@ func _apply_timecycle_display() -> void:
 		time_cycle_icon.texture = _timecycle_atlases[time_idx]
 		_last_time_index = time_idx
 
-	if time_cycle_label != null:
-		time_cycle_label.text = GameState.get_time_of_day()
 	if day_cycle_label != null:
 		day_cycle_label.text = "Day " + GameState.get_day()
+		day_cycle_label.add_theme_font_override("font", font)
+	if weather_label != null:
+		weather_label.text = GameState.weather
+		weather_label.add_theme_font_override("font", font)
