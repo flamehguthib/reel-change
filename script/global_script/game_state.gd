@@ -97,43 +97,57 @@ const SPECIES: Array[Dictionary] = [
 	{
 		"id": "tilapia",
 		"name": "Tilapia",
-		"min_value": 40, "max_value": 70,
-		"weight": 5,
-		"speed": 1.0, "grace": 0.45,
+		"min_value": 25, "max_value": 70,
+		"weight": 35,
+		"speed": 0.25, "grace": 1.0,
 		"texture": preload("res://assets/fish/tilapia.png"),
+		"active_times": ["afternoon"],
 	},
 	{
 		"id": "galunggong",
 		"name": "Galunggong",
 		"min_value": 70, "max_value": 110,
-		"weight": 4,
-		"speed": 1.15, "grace": 0.40,
+		"weight": 30,
+		"speed": 0.35, "grace": 1,
 		"texture": preload("res://assets/fish/galunggong.png"),
+		"active_times": [],
 	},
 	{
 		"id": "bangus",
 		"name": "Bangus",
-		"min_value": 90, "max_value": 140,
-		"weight": 2,
-		"speed": 1.3, "grace": 0.35,
+		"min_value": 48, "max_value": 65,
+		"weight": 18,
+		"speed": 0.5, "grace": 0.8,
 		"texture": preload("res://assets/fish/bangus.png"),
+		"active_times": ["morning", "afternoon"],
 	},
 	{
 		"id": "alimango",
 		"name": "Alimango",
-		"min_value": 200, "max_value": 350,
-		"weight": 1,
+		"min_value": 105, "max_value": 140,
+		"weight": 5,
 		"speed": 1.55, "grace": 0.30,
 		"texture": preload("res://assets/fish/alimango.png"),
+		"active_times": ["night"],
 	},
 	{
 		"id": "lapulapu",
 		"name": "Lapu-Lapu",
-		"min_value": 300, "max_value": 450,
-		"weight": 5,
-		"speed": 1.85, "grace": 0.25,
+		"min_value": 145, "max_value": 185,
+		"weight": 2,
+		"speed": 1.85, "grace": 0.55,
 		"texture": preload("res://assets/fish/lapulapu.png"),
+		"active_times": ["night"],
 	},
+	{
+		"id": "turingan",
+		"name": "Turingan",
+		"min_value": 70, "max_value": 90,
+		"weight": 10,
+		"speed": 1.2, "grace": 1,
+		"texture": preload("res://assets/fish/turingan.png"),
+		"active_times": ["morning", "night"]
+	}
 ]
 
 # Weather affects both bite chance and the value of rarer catches
@@ -591,47 +605,87 @@ func get_sea_zone(x_pos: float) -> String:
 		return "Lalim ng Dagat (Deep)"
 
 func roll_species_for_zone(x_pos: float) -> Dictionary:
-	"""Pick a species weighted by depth zone and active Filipino bait."""
-	var temp_species: Array[Dictionary] = []
-	for s in SPECIES:
-		var species_copy := s.duplicate(true)
-		var w: float = species_copy["weight"]
+	"""Pick a species weighted by time of day, depth zone, and active Filipino bait."""
+	var weights := PackedFloat32Array()
+	weights.resize(SPECIES.size())
+	var total_weight: float = 0.0
+	var time_key := get_time_of_day().to_lower()
 
-		# Position weighting
+	for i in SPECIES.size():
+		var s: Dictionary = SPECIES[i]
+		var allowed_times: Array = s.get("active_times", [])
+
+		# 1. Time-of-day gate (empty array = available anytime)
+		if not allowed_times.is_empty() and not (time_key in allowed_times):
+			weights[i] = 0.0
+			continue
+
+		var id: String = s["id"]
+		var w: float = float(s["weight"])
+
+		# 2. Position weighting
 		if x_pos < 2000.0:
-			if s["id"] in ["tilapia", "galunggong"]:
-				w *= 1.8
-			elif s["id"] == "lapulapu":
-				w *= 0.2
+			match id:
+				"tilapia", "galunggong":
+					w *= 1.8
+				"turingan":
+					w *= 0.5
+				"alimango":
+					w *= 0.4
+				"lapulapu":
+					w *= 0.1
 		elif x_pos < 4500.0:
-			if s["id"] in ["bangus", "alimango"]:
-				w *= 1.6
+			match id:
+				"tilapia":
+					w *= 0.6
+				"bangus":
+					w *= 1.6
+				"turingan":
+					w *= 1.5
+				"alimango":
+					w *= 1.4
 		else:
-			if s["id"] in ["alimango", "lapulapu"]:
-				w *= 2.5
-			elif s["id"] == "tilapia":
-				w *= 0.3
+			match id:
+				"tilapia":
+					w *= 0.2
+				"galunggong":
+					w *= 0.35
+				"turingan":
+					w *= 1.5
+				"alimango":
+					w *= 2.5
+				"lapulapu":
+					w *= 2.8
 
-		# Active Paon (Bait) weighting
+		# 3. Active Paon (Bait) weighting
 		if active_bait == "hipon":
-			if s["id"] in ["galunggong", "bangus"]:
-				w *= 1.8
+			match id:
+				"galunggong":
+					w *= 1.5
+				"bangus", "turingan":
+					w *= 1.6
 		elif active_bait == "tahong":
-			if s["id"] in ["alimango", "lapulapu"]:
-				w *= 2.2
+			match id:
+				"alimango":
+					w *= 2.2
+				"lapulapu":
+					w *= 2.4
 
-		species_copy["weight"] = max(1, int(w))
-		temp_species.append(species_copy)
+		w = maxf(0.0, w)
+		weights[i] = w
+		total_weight += w
 
-	var total_weight: int = 0
-	for s in temp_species:
-		total_weight += int(s["weight"])
-	var roll := randi_range(1, max(1, total_weight))
-	for s in temp_species:
-		roll -= int(s["weight"])
-		if roll <= 0:
-			return get_species(s["id"])
-	return SPECIES[0]
+	# Safe fallback if every fish was filtered out
+	if total_weight <= 0.0:
+		return get_species("galunggong")
+
+	var roll: float = randf_range(0.0, total_weight)
+	for i in SPECIES.size():
+		roll -= weights[i]
+		if roll <= 0.0:
+			return get_species(SPECIES[i]["id"])
+
+	return get_species(SPECIES[-1]["id"])
 
 func roll_species() -> Dictionary:
 	"""Pick a species weighted by default rarity (fallback)."""
