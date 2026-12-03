@@ -75,6 +75,7 @@ var character_timer := 0.0
 
 
 func _ready() -> void:
+	SoundManager.disable_weather_sounds()
 	preload_main_scene()
 	
 	# Select dialogue based on the current day

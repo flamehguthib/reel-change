@@ -4,6 +4,10 @@ var previous_weather: String = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	previous_weather = ""
+	SoundManager.enable_weather_sounds()
+	update_weather_sounds()
+	
 	$Rain_Dim.hide()
 	$Storm_Dim.hide()
 	$LightningFlash.hide()
@@ -46,6 +50,9 @@ func update_weather_visuals():
 
 
 func update_weather_sounds() -> void:
+	if not SoundManager.weather_sounds_enabled:
+		return
+	
 	# Don't restart the sound if the weather hasn't changed
 	if previous_weather == GameState.weather:
 		return
