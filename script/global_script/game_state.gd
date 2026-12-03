@@ -63,7 +63,7 @@ var gas_refuel_cost: int = 45  # Coins per refuel purchase
 var gas_refuel_amount: int = 1  # Gas units per refuel
 
 # Game length
-var max_days: int = 7
+var max_days: int = 8
 
 # Result tracking (survives reset so end screens can display it)
 var final_money: int = 0
@@ -400,6 +400,9 @@ func get_energy_percent() -> float:
 func get_time_of_day() -> String:
 	var current_time = TIME_SEQUENCE[current_time_index]
 	return TIME_PERIOD.keys()[current_time]
+	
+func get_day() -> String:
+	return str(current_day)
 
 func add_money(amount: int) -> void:
 	"""Add money and track daily earnings."""

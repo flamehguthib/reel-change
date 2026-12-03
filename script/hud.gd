@@ -23,7 +23,7 @@ var _last_time_index: int = -1
 @onready var weather_label: Label = get_node_or_null("TopBar/Stats/WeatherLabel") as Label
 @onready var time_cycle_icon: TextureRect = get_node_or_null("TimeVBox/TimeCycleIcon") as TextureRect
 @onready var time_cycle_label: Label = get_node_or_null("TimeVBox/TimeCycleLabel") as Label
-
+@onready var day_cycle_label: Label = get_node_or_null("TimeVBox/DayCycleLabel") as Label
 # ── Bait Hotbar References ───────────────────────────────────────────
 @onready var slot_kawil: TextureButton = get_node_or_null("BaitHotbar/SlotKawil") as TextureButton
 @onready var count_kawil: Label = get_node_or_null("BaitHotbar/SlotKawil/Count") as Label
@@ -189,3 +189,5 @@ func _apply_timecycle_display() -> void:
 
 	if time_cycle_label != null:
 		time_cycle_label.text = GameState.get_time_of_day()
+	if day_cycle_label != null:
+		day_cycle_label.text = "Day " + GameState.get_day()

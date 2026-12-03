@@ -31,7 +31,7 @@ func _perform_sleep() -> void:
 
 	# Show new receipt-style Day Summary
 	var summary_scene = load("res://scenes/ui/DaySummaryUI.tscn")
-	if summary_scene and GameState.current_day < 7:
+	if summary_scene and GameState.current_day < GameState.max_days:
 		var summary_instance = summary_scene.instantiate()
 		get_tree().root.add_child(summary_instance)
 		summary_instance.show_summary(ledger)
