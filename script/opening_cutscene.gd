@@ -15,7 +15,7 @@ var ending := false
 
 var daily_dialogues: Dictionary = {
 	1: [
-		"DAY 1:Panibagong araw, panibagong pagkakataong kumita.",
+		"Panibagong araw, panibagong pagkakataong kumita.",
 		"Naku! Muntik ko nang makalimutan!",
 		"[color=red]Pitong araw[/color] na lang bago ang [color=red]graduation[/color] ng anak ko!",
 		"Sa pagkakataong ito, kailangan kong bilhan siya ng regalo. Nangako naman ako...",
@@ -24,7 +24,7 @@ var daily_dialogues: Dictionary = {
 	],
 
 	2: [
-		"DAY 2:Panibagong araw na naman. Kailangan kong magpatuloy sa paghahanapbuhay para sa [color=red]regalo[/color] ni Angela.",
+		"Panibagong araw na naman. Kailangan kong magpatuloy sa paghahanapbuhay para sa [color=red]regalo[/color] ni Angela.",
 		"Ay oo nga pala! Binigyan ako ng talipapa ng [color=yellow]listahan[/color] ng mga isdang kailangan kong ihatid.",
 		"Kung matutupad ko ang mga kahilingan nila, maaari rin akong [color=yellow]kumita[/color] ng dagdag na pera.",
 		"Kailangan ko lang siguraduhing maibibigay ko ang mga isdang kailangan nila.",
@@ -32,36 +32,36 @@ var daily_dialogues: Dictionary = {
 	],
 
 	3: [
-		"DAY 3:Ikatlong araw na. Kailangan kong mas pagbutihin ang pangingisda.",
-		"Dapat kong bantayan ang aking [color=yellow]panggatong[/color] at siguraduhing may sapat akong panggastos.",
-		"Hindi pwedeng basta-basta gumastos.",
+		"Ikatlong araw na. Kailangan kong mas pagbutihin ang pangingisda.",
+		"Sabi ni Aling Nena, may iba't ibang uri ng isda akong mahuhuli [color=red]depende sa oras[/color]!",
+		"Kung tama ang pagkakaalala ko, may pagkakataon akong makahuli ng [color=red]Alimango[/color] tuwing gabi, pero bihira lang ito.",
         "Sana ay sapat ang maging huli ko ngayong araw."
 	],
 
 	4: [
-		"DAY 4:[color=red]Apat na araw na lang[/color] bago ang graduation ni Angela.",
+		"[color=red]Apat na araw na lang[/color] bago ang graduation ni Angela.",
 		"Kailangan kong sulitin ang bawat pagkakataong kumita.",
-		"Kung may matira akong pera, baka may mabili ako sa talipapa na makakatulong sa pangingisda.",
+		"Kung may matira akong pera, baka may [color=yellow]mabili ako sa talipapa na makakatulong sa pangingisda[/color].",
         "Hindi pa ako pwedeng sumuko."
 	],
 
 	5: [
-		"DAY 5:[color=red]Ikalimang araw na[/color]. Unti-unti nang nauubos ang oras ko.",
+		"[color=red]Ikalimang araw na[/color]. Unti-unti nang nauubos ang oras ko.",
 		"Kung may mga [color=yellow]natitira pang kahilingan[/color] sa listahan, makakatulong kung matatapos ko ang mga iyon.",
         "Bawat pisong maiipon ko ay mahalaga para sa regalo ni Angela."
 	],
 
 	6: [
-		"DAY 6:Dalawang araw na lang bago ang graduation ni Angela.",
+		"[color=red]Dalawang araw na lang[/color] bago ang graduation ni Angela.",
 		"Malapit na akong matapos, pero hindi pa ako pwedeng magpahinga.",
         "Kailangan kong gawin ang lahat ng makakaya ko habang may oras pa."
 	],
 
 	7: [
-		"DAY 7:Ito na ang huling araw bago ang graduation ni Angela.",
+		"Ito na ang [color=red]huling araw[/color] bago ang graduation ni Angela.",
 		"Ito na ang huling pagkakataon kong makaipon para sa regalo niya.",
 		"Kailangan kong ibigay ang lahat ng makakaya ko ngayon.",
-        "Para sa anak ko, kakayanin ko ito."
+        "[color=red]Para sa anak ko, kakayanin ko ito[/color]."
 	]
 }
 
