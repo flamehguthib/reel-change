@@ -384,7 +384,7 @@ func get_gas_percent() -> float:
 
 func can_fish() -> bool:
 	"""Check if player has enough energy to attempt fishing."""
-	return current_energy >= fishing_energy_cost
+	return current_energy >= get_rod_energy_cost()
 
 func spend_energy(amount: int) -> bool:
 	"""Attempt to spend energy. Returns true if successful."""
@@ -699,6 +699,10 @@ func upgrade_boat() -> bool:
 func get_cast_power_multiplier() -> float:
 	# Higher rod level = longer max cast distance
 	return 1.0 + 0.35 * (rod_level - 1)
+
+func get_rod_energy_cost() -> int:
+	# Each rod level reduces casting energy by 3, floor at 1
+	return max(1, fishing_energy_cost - 3 * (rod_level - 1))
 
 func check_game_end() -> void:
 	"""Check win/lose conditions and trigger end state."""

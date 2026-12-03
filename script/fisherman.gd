@@ -326,7 +326,7 @@ func release_charge_cast():
 	state = "cast"
 	start_cast()
 	# Spend energy on cast
-	GameState.spend_energy(GameState.fishing_energy_cost)
+	GameState.spend_energy(GameState.get_rod_energy_cost())
 
 func get_charge_ratio():
 	if max_charge_time <= 0.0:

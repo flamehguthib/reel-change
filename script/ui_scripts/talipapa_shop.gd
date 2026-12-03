@@ -1,132 +1,206 @@
 extends CanvasLayer
 
-var shop_open := false
-var message_timer := 0.0
+signal fish_sold(count: int, earned: int)
+signal fuel_purchased(new_fuel: int)
+signal bait_purchased(bait_type: String, new_count: int)
+signal rod_upgraded(new_level: int, new_energy_cost: int)
+signal shop_toggled(is_open: bool)
 
-@onready var panel = get_node_or_null("Panel")
-@onready var stock_label: Label = get_node_or_null("Panel/StockLabel") as Label
-@onready var money_label: Label = get_node_or_null("Panel/MoneyLabel") as Label
-@onready var message_label: Label = get_node_or_null("Panel/MessageLabel") as Label
-@onready var buy_fuel_button: Button = get_node_or_null("Panel/BuyFuel") as Button
-@onready var buy_bait_button: Button = get_node_or_null("Panel/BuyBait") as Button
-@onready var upgrade_rod_button: Button = get_node_or_null("Panel/UpgradeRod") as Button
-@onready var upgrade_boat_button: Button = get_node_or_null("Panel/UpgradeBoat") as Button
+const FUEL_COST := 45
+const HIPON_COST := 20
+const HIPON_PACK := 5
+const TAHONG_COST := 35
+const TAHONG_PACK := 3
+const ROD_UPGRADE_COST := 400
+const MAX_ROD_LEVEL := 3
+
+@onready var shop_panel: PanelContainer = %ShopPanel
+@onready var stock_label: Label = %StockLabel
+@onready var sell_all_button: Button = %SellAllButton
+@onready var buy_fuel_button: Button = %BuyFuelButton
+@onready var buy_hipon_button: Button = %BuyHiponButton
+@onready var upgrade_rod_button: Button = %UpgradeRodButton
+@onready var buy_tahong_button: Button = %BuyTahongButton
+@onready var close_button: Button = %CloseButton
+@onready var message_label: Label = %MessageLabel
+@onready var money_label: Label = %MoneyLabel
+
+var _msg_timer: SceneTreeTimer
+
 
 func _ready() -> void:
 	add_to_group("shop_open")
-	if panel:
-		panel.visible = false
+	hide()
+	sell_all_button.pressed.connect(_on_sell_all_pressed)
+	buy_fuel_button.pressed.connect(_on_buy_fuel_pressed)
+	buy_hipon_button.pressed.connect(_on_buy_hipon_pressed)
+	upgrade_rod_button.pressed.connect(_on_upgrade_rod_pressed)
+	buy_tahong_button.pressed.connect(_on_buy_tahong_pressed)
+	close_button.pressed.connect(close_shop)
+	_wire_paper_line_effects()
+	refresh_ui()
 
-func _process(_delta: float) -> void:
-	if not shop_open:
-		return
-	if Input.is_action_just_pressed("ESC"):
-		close_shop()
-		return
-	update_labels()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if shop_open and event.is_action_pressed("sell"):
-		_on_sell_all_pressed()
-	elif shop_open and event.is_action_pressed("refuel"):
-		_on_buy_fuel_pressed()
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if visible:
+		match event.keycode:
+			KEY_ESCAPE:
+				close_shop()
+				get_viewport().set_input_as_handled()
+			KEY_Q:
+				_on_sell_all_pressed()
+				get_viewport().set_input_as_handled()
+			KEY_R:
+				if not buy_fuel_button.disabled:
+					_on_buy_fuel_pressed()
+					get_viewport().set_input_as_handled()
+
 
 func open_shop() -> void:
-	shop_open = true
-	if panel:
-		panel.visible = true
+	refresh_ui()
+	show()
 	get_tree().paused = true
-	update_labels()
+	shop_toggled.emit(true)
+
+	# Subtle paper unfold pop-in
+	shop_panel.scale = Vector2(0.95, 0.95)
+	shop_panel.modulate.a = 0.0
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	tween.tween_property(shop_panel, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(shop_panel, "modulate:a", 1.0, 0.12)
+
 
 func close_shop() -> void:
-	shop_open = false
-	if panel:
-		panel.visible = false
+	hide()
 	get_tree().paused = false
+	shop_toggled.emit(false)
+
 
 func is_open() -> bool:
-	return shop_open
+	return visible
 
-func update_labels() -> void:
-	if stock_label:
-		stock_label.text = "Stock: %d fish (worth P%d)" % [GameState.get_fish_inventory_count(), GameState.get_fish_inventory_value()]
-	
-	# Graduation Goal Narrative Label
-	if money_label:
-		money_label.text = "Money: P%d / P%d (Goal: Daughter's Graduation Gift 🎓)" % [GameState.current_money, GameState.money_goal]
 
-	if buy_fuel_button:
-		buy_fuel_button.text = "Buy Fuel (R): P%d for +%d gas [%d/%d]" % [GameState.gas_refuel_cost, GameState.gas_refuel_amount, GameState.current_gas, GameState.max_gas]
-		buy_fuel_button.disabled = GameState.current_gas >= GameState.max_gas or not GameState.can_afford_refuel()
+func get_cast_energy_cost() -> int:
+	return max(1, 10 - (GameState.rod_level - 1) * 3)
 
-	# Display Paon (Filipino Bait) Stock
-	if buy_bait_button:
-		buy_bait_button.text = "Buy Paon Hipon (P%d for 5x): Active: %s (Hipon: %d, Tahong: %d)" % [
-			GameState.HIPON_BAIT_COST, 
-			GameState.active_bait.capitalize(), 
-			GameState.hipon_bait_count, 
-			GameState.tahong_bait_count
+
+func refresh_ui() -> void:
+	stock_label.text = "Stock: %d fish (worth ₱%d)" % [
+		GameState.get_fish_inventory_count(),
+		GameState.get_fish_inventory_value()
+	]
+	money_label.text = "Money: ₱%d / ₱%d (Goal: Daughter's Graduation Gift 🎓)" % [
+		GameState.current_money, GameState.money_goal
+	]
+
+	# 1. Sell All Fish
+	if GameState.get_fish_inventory_count() > 0:
+		sell_all_button.text = "Sell All Fish (Q)  [+₱%d]" % GameState.get_fish_inventory_value()
+	else:
+		sell_all_button.text = "Sell All Fish (Q)"
+
+	# 2. Buy Fuel
+	buy_fuel_button.text = "Buy Fuel (R): ₱%d for +1 gas [%d/%d]" % [
+		GameState.gas_refuel_cost, GameState.current_gas, GameState.max_gas
+	]
+	buy_fuel_button.disabled = GameState.current_gas >= GameState.max_gas or not GameState.can_afford_refuel()
+
+	# 3. Buy Paon Hipon
+	buy_hipon_button.text = "Buy Paon Hipon (₱%d for %dx): Active: %s (Hipon: %d, Tahong: %d)" % [
+		GameState.HIPON_BAIT_COST, HIPON_PACK,
+		GameState.active_bait.capitalize(),
+		GameState.hipon_bait_count,
+		GameState.tahong_bait_count
+	]
+	buy_hipon_button.disabled = not GameState.can_afford_paon_hipon()
+
+	# 4. Upgrade Rod
+	if GameState.rod_level >= MAX_ROD_LEVEL:
+		upgrade_rod_button.text = "Upgrade Rod: MAXED (Longer Cast & Less Energy) [Lv %d/%d]" % [
+			GameState.rod_level, MAX_ROD_LEVEL
 		]
-		buy_bait_button.disabled = not GameState.can_afford_paon_hipon()
+		upgrade_rod_button.disabled = true
+	else:
+		upgrade_rod_button.text = "Upgrade Rod: ₱%d (Longer Cast & Less Energy) [Lv %d/%d]" % [
+			ROD_UPGRADE_COST, GameState.rod_level, MAX_ROD_LEVEL
+		]
+		upgrade_rod_button.disabled = GameState.rod_level >= MAX_ROD_LEVEL or GameState.current_money < ROD_UPGRADE_COST
 
-	if upgrade_rod_button:
-		upgrade_rod_button.text = "Upgrade Rod: P%d (Longer Cast) [Lv %d/%d]" % [GameState.ROD_UPGRADE_COST, GameState.rod_level, GameState.MAX_ROD_LEVEL]
-		upgrade_rod_button.disabled = not GameState.can_upgrade_rod()
+	# 5. Buy Paon Tahong
+	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx): Active: %s (Hipon: %d, Tahong: %d)" % [
+		TAHONG_COST, TAHONG_PACK,
+		GameState.active_bait.capitalize(),
+		GameState.hipon_bait_count,
+		GameState.tahong_bait_count
+	]
+	buy_tahong_button.disabled = not GameState.can_afford_paon_tahong()
 
-	if upgrade_boat_button:
-		upgrade_boat_button.text = "Upgrade Boat: P%d (+Speed & +1 Gas) [Lv %d/%d]" % [GameState.BOAT_UPGRADE_COST, GameState.boat_level, GameState.MAX_BOAT_LEVEL]
-		upgrade_boat_button.disabled = not GameState.can_upgrade_boat()
-
-func _show_message(text: String) -> void:
-	if message_label:
-		message_label.text = text
-		message_timer = 2.0
 
 func _on_sell_all_pressed() -> void:
-	var payout := GameState.sell_all_fish()
-	if payout > 0:
-		SoundManager.play_sfx("select")
-		_show_message("Sold fish for P%d!" % payout)
+	var sold_count: int = GameState.get_fish_inventory_count()
+	if sold_count > 0:
+		fish_sold.emit(sold_count, GameState.get_fish_inventory_value())
+		GameState.sell_all_fish()
+		_show_message("Sold %d fish!" % sold_count)
 	else:
-		# Check if player can fulfill active contract instead
-		if GameState.claim_contract():
-			SoundManager.play_sfx("select")
-			_show_message("Fulfilled Carinderia Order Contract!")
-		else:
-			_show_message("No fish in stock!")
-	update_labels()
+		_show_message("No fish in stock.")
+	refresh_ui()
+
 
 func _on_buy_fuel_pressed() -> void:
 	if GameState.buy_gas():
-		SoundManager.play_sfx("select")
-		_show_message("Refueled +%d gas!" % GameState.gas_refuel_amount)
+		fuel_purchased.emit(GameState.current_gas)
+		_show_message("Bought +1 gas! Fuel: [%d/%d]" % [GameState.current_gas, GameState.max_gas])
 	else:
 		_show_message("Not enough money or tank is full!")
-	update_labels()
+	refresh_ui()
 
-func _on_buy_bait_pressed() -> void:
+
+func _on_buy_hipon_pressed() -> void:
 	if GameState.buy_paon_hipon():
-		SoundManager.play_sfx("select")
-		_show_message("Bought 5x Paong Hipon! (Attracts Bangus/Galunggong)")
+		bait_purchased.emit("Paon Hipon", GameState.hipon_bait_count)
+		_show_message("Bought %dx Paon Hipon (₱%d)!" % [HIPON_PACK, GameState.HIPON_BAIT_COST])
 	else:
-		_show_message("Not enough money for Paong Hipon (P20)!")
-	update_labels()
+		_show_message("Not enough money for Paon Hipon (₱%d)!" % GameState.HIPON_BAIT_COST)
+	refresh_ui()
+
 
 func _on_upgrade_rod_pressed() -> void:
 	if GameState.upgrade_rod():
-		SoundManager.play_sfx("select")
-		_show_message("Rod upgraded to Lv %d!" % GameState.rod_level)
+		rod_upgraded.emit(GameState.rod_level, GameState.get_rod_energy_cost())
+		_show_message("Rod upgraded to Lv %d! Cast energy: %d" % [GameState.rod_level, GameState.get_rod_energy_cost()])
 	else:
-		_show_message("Can't upgrade rod!")
-	update_labels()
+		_show_message("Can't upgrade rod (max level or not enough money)!")
+	refresh_ui()
 
-func _on_upgrade_boat_pressed() -> void:
-	if GameState.upgrade_boat():
-		SoundManager.play_sfx("select")
-		_show_message("Boat upgraded to Lv %d! Speed increased!" % GameState.boat_level)
+
+func _on_buy_tahong_pressed() -> void:
+	if GameState.buy_paon_tahong():
+		bait_purchased.emit("Paon Tahong", GameState.tahong_bait_count)
+		_show_message("Bought %dx Paon Tahong (₱%d)!" % [TAHONG_PACK, GameState.TAHONG_BAIT_COST])
 	else:
-		_show_message("Can't upgrade boat!")
-	update_labels()
+		_show_message("Not enough money for Paon Tahong (₱%d)!" % GameState.TAHONG_BAIT_COST)
+	refresh_ui()
 
-func _on_close_pressed() -> void:
-	close_shop()
+
+func _show_message(text: String) -> void:
+	message_label.text = text
+	var timer := get_tree().create_timer(2.0, true)
+	_msg_timer = timer
+	await timer.timeout
+	if _msg_timer == timer:
+		message_label.text = ""
+
+
+func _wire_paper_line_effects() -> void:
+	for btn: Button in [sell_all_button, buy_fuel_button, buy_hipon_button, upgrade_rod_button, buy_tahong_button]:
+		btn.mouse_entered.connect(func() -> void:
+			if not btn.disabled and not btn.text.begins_with("→ "):
+				btn.text = "→ " + btn.text
+		)
+		btn.mouse_exited.connect(func() -> void:
+			if btn.text.begins_with("→ "):
+				btn.text = btn.text.substr(2)
+		)

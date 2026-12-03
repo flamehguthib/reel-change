@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var interact_area: Area2D = get_node_or_null("Area2D") as Area2D
 @onready var mount_point: Marker2D = $MountPoint
 @onready var boat_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var tow_prompt: Label = $TowPrompt
 
 @onready var cam = get_node("%Camera2D")
 var rider: CharacterBody2D = null
@@ -71,8 +72,12 @@ func _physics_process(_delta: float) -> void:
 	var is_exhausted := GameState.current_energy <= 0
 	var dir := Input.get_action_strength("right") - Input.get_action_strength("left")
 
-	# Tow rescue shortcut (Press T when out of gas)
-	if is_out_of_gas and Input.is_action_just_pressed("ui_cancel") == false and Input.is_key_pressed(KEY_T):
+	# Show tow prompt when stranded (out of gas + exhausted)
+	if tow_prompt != null:
+		tow_prompt.visible = is_out_of_gas and is_exhausted
+
+	# Tow rescue shortcut (Press T when stranded — out of gas)
+	if is_out_of_gas and Input.is_key_pressed(KEY_T) and not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down"):
 		attempt_tow_rescue()
 		return
 
@@ -146,7 +151,12 @@ func attempt_tow_rescue() -> void:
 		if rider != null and rider.has_method("show_message"):
 			rider.call("show_message", "Friendly Tow: Returned to port (Emergency +1 Gas)! 🚤", Color(0.4, 0.9, 0.4))
 
-	global_position.x = 200.0  # Reset position back toward shore/port
+	# Return to the actual nearest port instead of hardcoded position
+	if nearest_port != Vector2.ZERO:
+		global_position = nearest_port
+	else:
+		global_position.x = 200.0  # Fallback: near shore
+	global_position.y = nearest_port.y if nearest_port != Vector2.ZERO else global_position.y
 	if rider != null:
 		rider.global_position = get_mount_position()
 
