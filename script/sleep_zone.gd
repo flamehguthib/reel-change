@@ -37,6 +37,9 @@ func _perform_sleep() -> void:
 		summary_instance.show_summary(ledger)
 		# Wait for the user to click "NEXT DAY >>"
 		await summary_instance.next_day_pressed
+		get_tree().change_scene_to_file(
+    		"res://scenes/ui/opening_cutscene.tscn"
+		)
 	else:
 		GameState.advance_day()
 		

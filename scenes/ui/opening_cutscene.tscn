@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://csxafiqr2nwnf" path="res://assets/sceneries/EXTENDED VERSION - Copy.png" id="1_hbltp"]
 [ext_resource type="Texture2D" uid="uid://i8f53csglnmf" path="res://assets/fisherman/idle fisherman.png" id="2_b1k3a"]
-[ext_resource type="Script" uid="uid://gpfi702b0ljb" path="res://scenes/ui/opening_cutscene.gd" id="3_yfgbm"]
+[ext_resource type="Script" uid="uid://gpfi702b0ljb" path="res://script/opening_cutscene.gd" id="3_yfgbm"]
 [ext_resource type="AudioStream" uid="uid://g3tivj46mu2j" path="res://assets/audiomass-output.mp3" id="5_b1k3a"]
 [ext_resource type="FontFile" uid="uid://vwappabsrekd" path="res://fishing_game_assets/ari-w9500-condensed-bold.ttf" id="5_hbltp"]
 
