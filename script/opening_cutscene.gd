@@ -155,19 +155,22 @@ func _input(event: InputEvent) -> void:
 
 
 func show_dialogue() -> void:
-	dialogue_text.text = dialogue_lines[current_line]
-	dialogue_text.visible_characters = 0
+	if current_line >= dialogue_lines.size():
+		finish_cutscene()
+	else:
+		dialogue_text.text = dialogue_lines[current_line]
+		dialogue_text.visible_characters = 0
 
-	# Keep the narration left-aligned
-	dialogue_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		# Keep the narration left-aligned
+		dialogue_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
-	character_timer = 0.0
-	typing = true
+		character_timer = 0.0
+		typing = true
 
-	dialogue_voice.play()
+		dialogue_voice.play()
 
-	continue_prompt.show()
-	continue_prompt.hide()
+		continue_prompt.show()
+		continue_prompt.hide()
 
 
 func finish_cutscene() -> void:

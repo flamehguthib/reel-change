@@ -20,11 +20,17 @@ func _ready() -> void:
 	SoundManager.disable_weather_sounds()
 	continue_button.pressed.connect(func() -> void:
 		next_day_pressed.emit()
+		get_tree().change_scene_to_file(
+    		"res://scenes/ui/opening_cutscene.tscn"
+		)
 		hide()
+		
 	)
 
 func show_summary(ledger: Dictionary) -> void:
 	show()
+	# Wait one frame to let the layout engine center the node before we touch it
+	await get_tree().process_frame
 	header_label.text = "RESIBO - DAY %d" % ledger.get("day", 1)
 	sub_header_label.text = "WEATHER: %s" % str(ledger.get("weather", "NORMAL")).to_upper()
 
@@ -78,6 +84,7 @@ func _update_stamp(is_profit: bool, color: Color) -> void:
 
 func _play_print_animation() -> void:
 	await get_tree().process_frame
+	# Capture the position assigned by the CenterContainer BEFORE offsetting
 	var target_y := receipt_paper.position.y
 	receipt_paper.position.y += 180.0
 	receipt_paper.modulate.a = 0.0
@@ -86,6 +93,7 @@ func _play_print_animation() -> void:
 
 	var tween := create_tween()
 	tween.set_parallel(true)
+	# Use "position:y" to target the specific axis
 	tween.tween_property(receipt_paper, "position:y", target_y, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(receipt_paper, "modulate:a", 1.0, 0.2)
 

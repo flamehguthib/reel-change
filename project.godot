@@ -37,6 +37,7 @@ window/size/min_height=600
 water=""
 Player=""
 boats=""
+sleep=""
 
 [input]
 
