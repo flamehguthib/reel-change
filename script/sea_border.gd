@@ -57,7 +57,7 @@ func _attempt_sail() -> void:
 		SoundManager.stop_sfx("boat_move")
 
 	# Only advance time when going TO open sea (not returning)
-	if is_going_to_opensea:
+	if not is_going_to_opensea:
 		GameState.update_time()
 
 	GameState.next_scene_path = target_scene_path

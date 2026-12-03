@@ -102,6 +102,8 @@ const SPECIES: Array[Dictionary] = [
 		"speed": 0.25, "grace": 1.0,
 		"texture": preload("res://assets/fish/tilapia.png"),
 		"active_times": ["afternoon"],
+		"min_kg": 0.25,
+		"max_kg": 0.60,
 	},
 	{
 		"id": "galunggong",
@@ -111,6 +113,8 @@ const SPECIES: Array[Dictionary] = [
 		"speed": 0.35, "grace": 1,
 		"texture": preload("res://assets/fish/galunggong.png"),
 		"active_times": [],
+		"min_kg": 0.15,
+		"max_kg": 0.30,
 	},
 	{
 		"id": "bangus",
@@ -120,6 +124,8 @@ const SPECIES: Array[Dictionary] = [
 		"speed": 0.5, "grace": 0.8,
 		"texture": preload("res://assets/fish/bangus.png"),
 		"active_times": ["morning", "afternoon"],
+		"min_kg": 0.60,
+		"max_kg": 1.20,
 	},
 	{
 		"id": "alimango",
@@ -129,6 +135,8 @@ const SPECIES: Array[Dictionary] = [
 		"speed": 1.55, "grace": 0.30,
 		"texture": preload("res://assets/fish/alimango.png"),
 		"active_times": ["night"],
+		"min_kg": 0.45,
+		"max_kg": 1.10,
 	},
 	{
 		"id": "lapulapu",
@@ -138,6 +146,8 @@ const SPECIES: Array[Dictionary] = [
 		"speed": 1.85, "grace": 0.55,
 		"texture": preload("res://assets/fish/lapulapu.png"),
 		"active_times": ["night"],
+		"min_kg": 2.00,
+		"max_kg": 5.00,
 	},
 	{
 		"id": "turingan",
@@ -146,7 +156,9 @@ const SPECIES: Array[Dictionary] = [
 		"weight": 10,
 		"speed": 1.2, "grace": 1,
 		"texture": preload("res://assets/fish/turingan.png"),
-		"active_times": ["morning", "night"]
+		"active_times": ["morning", "night"],
+		"min_kg": 1.20,
+		"max_kg": 2.80,
 	}
 ]
 
@@ -497,20 +509,24 @@ func ts_get_open_count() -> int:
 			c += 1
 	return c
 
-func add_fish_to_inventory(species_id: String) -> void:
+func add_fish_to_inventory(species_id: String, kg: float = -1.0) -> void:
 	"""Store caught fish until sold at the talipapa and consume active bait."""
-	if get_species(species_id) == null:
+	var species := get_species(species_id)
+	if species == null:
 		return
-	fish_inventory.append(species_id)
+
+	var final_kg: float = kg if kg > 0.0 else snappedf(randf_range(float(species.min_kg), float(species.max_kg)), 0.01)
+	fish_inventory.append({
+		"id": species_id,
+		"kg": final_kg,
+	})
 	total_caught += 1
 	consume_active_bait()
-	
+
 	# Record catch immediately
-	var species := get_species(species_id)
-	if species != null:
-		_record_caught(species.name)
-		# Track delivery progress in GameState (works in ANY scene)
-		ts_record_catch(species.name)
+	_record_caught(species.name)
+	# Track delivery progress in GameState (works in ANY scene)
+	ts_record_catch(species.name)
 
 func consume_active_bait() -> void:
 	"""Consume 1 count of special bait upon successful catch."""
@@ -537,15 +553,24 @@ func get_weather_sell_multiplier() -> float:
 	if weather in WEATHER_SELL_MULTIPLIER:
 		return WEATHER_SELL_MULTIPLIER[weather]
 	return 1.0
+	
+func _get_fish_item_value(item: Variant, mult: float) -> int:
+	var species_id: String = item["id"] if item is Dictionary else str(item)
+	var s = get_species(species_id)
+	if s == null:
+		return 0
+
+	var kg: float = float(item.get("kg", s.min_kg)) if item is Dictionary else float(s.min_kg)
+	var kg_span: float = float(s.max_kg) - float(s.min_kg)
+	var ratio: float = clampf((kg - float(s.min_kg)) / kg_span, 0.0, 1.0) if kg_span > 0.0 else 0.0
+	var base_val: float = lerpf(float(s.min_value), float(s.max_value), ratio)
+	return roundi(base_val * mult)
 
 func get_fish_inventory_value() -> int:
 	var total: int = 0
 	var mult := get_weather_sell_multiplier()
-	for species_id in fish_inventory:
-		var s = get_species(species_id)
-		if s != null:
-			var base_val := int(s.min_value)
-			total += int(base_val * mult)
+	for item in fish_inventory:
+		total += _get_fish_item_value(item, mult)
 	return total
 
 func get_fish_inventory_count() -> int:
@@ -556,29 +581,27 @@ func sell_all_fish() -> int:
 	if not has_fish_inventory():
 		return 0
 
-	var payout := 0
+	var payout: int = 0
 	var mult := get_weather_sell_multiplier()
-	# Count fish by type for ledger
-	var fish_counts: Dictionary = {}
-	for species_id in fish_inventory:
+	# Track both count and weight-scaled payout per species for the ledger
+	var ledger_by_name: Dictionary = {}
+
+	for item in fish_inventory:
+		var species_id: String = item["id"] if item is Dictionary else str(item)
 		var s = get_species(species_id)
 		if s != null:
 			var fish_name: String = s.name
-			if fish_counts.has(fish_name):
-				fish_counts[fish_name] += 1
-			else:
-				fish_counts[fish_name] = 1
+			var item_payout: int = _get_fish_item_value(item, mult)
+			payout += item_payout
 
-	for fish_name: String in fish_counts:
-		var count: int = fish_counts[fish_name]
-		var s = get_species_by_name(fish_name)
-		if s != null:
-			var total_for_type := 0
-			for i in range(count):
-				var base_val := randi_range(int(s.min_value), int(s.max_value))
-				total_for_type += int(base_val * mult)
-			payout += total_for_type
-			_record_catch_sold(fish_name, count, total_for_type)
+			if not ledger_by_name.has(fish_name):
+				ledger_by_name[fish_name] = { "count": 0, "total": 0 }
+			ledger_by_name[fish_name]["count"] += 1
+			ledger_by_name[fish_name]["total"] += item_payout
+
+	for fish_name: String in ledger_by_name:
+		var entry: Dictionary = ledger_by_name[fish_name]
+		_record_catch_sold(fish_name, entry["count"], entry["total"])
 
 	fish_inventory.clear()
 	add_money(payout)
@@ -839,3 +862,15 @@ func _build_expenses_array() -> Array:
 	if daily_expense_breakdown.family > 0:
 		expenses.append({"label": "Family", "amount": daily_expense_breakdown.family})
 	return expenses
+	
+func create_caught_fish(species: Dictionary) -> Dictionary:
+	var size_factor: float = randf()
+	var caught_kg: float = snappedf(lerpf(species["min_kg"], species["max_kg"], size_factor), 0.01)
+	var sell_value: int = roundi(lerpf(species["min_value"], species["max_value"], size_factor))
+
+	return {
+		"id": species["id"],
+		"name": species["name"],
+		"kg": caught_kg,
+		"value": sell_value,
+	}

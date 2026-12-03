@@ -525,8 +525,9 @@ func _on_fish_bar_finished(caught: bool) -> void:
 		if not fish_id.is_empty():
 			GameState.add_fish_to_inventory(fish_id)
 		var species_name: String = current_fish_species.get("name", "Fish")
-		var species_weight: String = str(current_fish_species.get("weight", 0))
-		show_message("Caught %s (%skg)!" % [species_name, species_weight], Color(0.4, 1.0, 0.5), 36)
+		var caught_species = GameState.create_caught_fish(current_fish_species)
+		var species_weight = caught_species.get("kg", 0.0)
+		show_message("Caught %s (%.2f kg)!" % [species_name, species_weight], Color(0.4, 1.0, 0.5), 36)
 	current_fish_species = {}
 	if state == "fish":
 		SoundManager.play_sfx("cast")
