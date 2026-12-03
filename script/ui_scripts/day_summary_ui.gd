@@ -12,8 +12,6 @@ const COLOR_LOSS := Color(0.75, 0.16, 0.16, 1.0)
 @onready var catch_list: VBoxContainer = %CatchList
 @onready var expense_list: VBoxContainer = %ExpenseList
 @onready var net_amount: Label = %NetAmount
-@onready var secondary_box: PanelContainer = %SecondaryBox
-@onready var secondary_label: Label = %SecondaryLabel
 @onready var stamp_label: Label = %StampLabel
 @onready var continue_button: Button = %ContinueButton
 

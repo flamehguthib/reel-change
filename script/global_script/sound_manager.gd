@@ -31,9 +31,9 @@ func play_sfx(sound_name):
 	if sound_name == "boat_idle":
 		sfx_player.volume_db = -20
 	if sound_name == "sea":
-		sfx_player.volume_db = -15.0
+		sfx_player.volume_db = -20.0
 	if sound_name == "beach":
-		sfx_player.volume_db = -15
+		sfx_player.volume_db = -20.0
 	if sound_name == "main_menu":
 		sfx_player.volume_db = -15
 	if sound_name == "game_theme":

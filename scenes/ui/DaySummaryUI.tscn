@@ -129,19 +129,6 @@ theme_override_font_sizes/font_size = 14
 text = "+₱450"
 horizontal_alignment = 2
 
-[node name="SecondaryBox" type="PanelContainer" parent="Dimmer/CenterWrapper/ReceiptPaper/MainColumn" unique_id=293156084]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_secondary")
-
-[node name="SecondaryLabel" type="Label" parent="Dimmer/CenterWrapper/ReceiptPaper/MainColumn/SecondaryBox" unique_id=1390644831]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.35, 0.55, 1)
-theme_override_font_sizes/font_size = 11
-text = "+3 PEARLS COLLECTED"
-horizontal_alignment = 1
-
 [node name="FooterRow" type="HBoxContainer" parent="Dimmer/CenterWrapper/ReceiptPaper/MainColumn" unique_id=411877722]
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
