@@ -83,7 +83,8 @@ theme_override_constants/line_spacing = 10
 theme_override_fonts/font = ExtResource("2_pqmjv")
 theme_override_font_sizes/font_size = 22
 text = "Mardian Dingle - Commissioned Artist
-Emanuel Borja - Commissioned Artist"
+Emanuel Borja - Commissioned Artist
+karsiori - Gear Asset"
 horizontal_alignment = 1
 
 [node name="EndMessage" type="Label" parent="CreditsContent" unique_id=1915554976]
@@ -91,4 +92,11 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pqmjv")
 theme_override_font_sizes/font_size = 28
 text = "THANK YOU FOR PLAYING :3"
+horizontal_alignment = 1
+
+[node name="EndMessage2" type="Label" parent="CreditsContent" unique_id=1720120365]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_pqmjv")
+theme_override_font_sizes/font_size = 18
+text = "u da reel change ;)"
 horizontal_alignment = 1
