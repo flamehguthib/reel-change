@@ -326,7 +326,7 @@ unique_name_in_owner = true
 position = Vector2(1800.4868, 776.7671)
 scale = Vector2(9, 9)
 
-[node name="Talipapa" type="Area2D" parent="Home" unique_id=1880011223]
+[node name="Talipapa" type="Area2D" parent="Home" unique_id=1880011223 groups=["shop"]]
 position = Vector2(868, 260)
 script = ExtResource("8_talipapa")
 

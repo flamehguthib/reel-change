@@ -41,7 +41,7 @@ func _ready() -> void:
 	refresh_ui()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	if visible:

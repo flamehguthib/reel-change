@@ -14,13 +14,12 @@ func _ready() -> void:
 	_update_mute_button_text()
 	scale = Vector2.ONE
 
-func _process(_delta):
-	if not Input.is_action_just_pressed("ESC"):
+func _unhandled_input(event: InputEvent):
+	if not event.is_action_pressed("ESC"):
 		return
-
 	# Don't toggle pause if a shop panel is open
 	var shop_open := false
-	for shop in get_tree().get_nodes_in_group("shop_open"):
+	for shop in get_tree().get_nodes_in_group("shop"):
 		if shop != null and shop.has_method("is_open") and shop.is_open():
 			shop_open = true
 			break

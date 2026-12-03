@@ -3,16 +3,16 @@
 [ext_resource type="Script" uid="uid://b3tpshop1aaaa" path="res://script/ui_scripts/talipapa_shop.gd" id="1_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yellow_sheet"]
+content_margin_left = 30.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
 bg_color = Color(0.96, 0.91, 0.68, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 3
 border_color = Color(0.42, 0.33, 0.14, 1)
-content_margin_left = 30.0
-content_margin_top = 18.0
-content_margin_right = 22.0
-content_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tape"]
 bg_color = Color(0.86, 0.8, 0.62, 0.92)
@@ -20,9 +20,40 @@ border_width_left = 1
 border_width_right = 1
 border_color = Color(0.55, 0.48, 0.32, 0.6)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_tag"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.92, 0.85, 0.56, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.68, 0.16, 0.14, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ink_pressed"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.68, 0.16, 0.14, 0.2)
+border_width_left = 4
+border_width_bottom = 2
+border_color = Color(0.68, 0.16, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ink_hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.68, 0.16, 0.14, 0.08)
+border_width_left = 3
+border_width_bottom = 2
+border_color = Color(0.68, 0.16, 0.14, 0.85)
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_ruled"]
 color = Color(0.24, 0.52, 0.78, 0.38)
-thickness = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
 content_margin_left = 6.0
@@ -31,65 +62,33 @@ content_margin_right = 6.0
 content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sell_hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
 bg_color = Color(0.14, 0.52, 0.24, 0.12)
 border_width_left = 3
 border_width_bottom = 2
 border_color = Color(0.12, 0.48, 0.22, 0.9)
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ink_hover"]
-bg_color = Color(0.68, 0.16, 0.14, 0.08)
-border_width_left = 3
-border_width_bottom = 2
-border_color = Color(0.68, 0.16, 0.14, 0.85)
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ink_pressed"]
-bg_color = Color(0.68, 0.16, 0.14, 0.2)
-border_width_left = 4
-border_width_bottom = 2
-border_color = Color(0.68, 0.16, 0.14, 1)
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 6.0
-content_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_tag"]
-bg_color = Color(0.92, 0.85, 0.56, 0.65)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.68, 0.16, 0.14, 0.7)
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_goal_pen_box"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
 bg_color = Color(0.92, 0.86, 0.58, 0.45)
 border_width_left = 2
 border_width_top = 1
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.12, 0.46, 0.2, 0.75)
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
 
-[node name="TalipapaShopUI" type="CanvasLayer"]
+[node name="TalipapaShopUI" type="CanvasLayer" unique_id=1173326871 groups=["shop_open"]]
 process_mode = 3
 layer = 10
 script = ExtResource("1_script")
 
-[node name="Dimmer" type="ColorRect" parent="."]
+[node name="Dimmer" type="ColorRect" parent="." unique_id=980509222]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -97,7 +96,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.08, 0.12, 0.55)
 
-[node name="ShopPanel" type="PanelContainer" parent="."]
+[node name="ShopPanel" type="PanelContainer" parent="." unique_id=976401336]
 unique_name_in_owner = true
 offset_left = 600.0
 offset_top = 200.0
@@ -107,11 +106,11 @@ rotation = -0.008
 pivot_offset = Vector2(340, 300)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yellow_sheet")
 
-[node name="PaperDetailsOverlay" type="Control" parent="ShopPanel"]
+[node name="PaperDetailsOverlay" type="Control" parent="ShopPanel" unique_id=436487425]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="RedMarginLine" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="RedMarginLine" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay" unique_id=535559686]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -121,7 +120,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.82, 0.22, 0.22, 0.48)
 
-[node name="CreaseShadow1" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="CreaseShadow1" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay" unique_id=11911979]
 layout_mode = 0
 offset_left = -22.0
 offset_top = 172.0
@@ -131,7 +130,7 @@ rotation = 0.032
 mouse_filter = 2
 color = Color(0.35, 0.26, 0.08, 0.14)
 
-[node name="CreaseHighlight1" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="CreaseHighlight1" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay" unique_id=2011462207]
 layout_mode = 0
 offset_left = -22.0
 offset_top = 174.0
@@ -141,7 +140,7 @@ rotation = 0.032
 mouse_filter = 2
 color = Color(1, 0.98, 0.88, 0.45)
 
-[node name="CreaseShadow2" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="CreaseShadow2" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay" unique_id=335360559]
 layout_mode = 0
 offset_left = -14.0
 offset_top = 392.0
@@ -151,7 +150,7 @@ rotation = -0.042
 mouse_filter = 2
 color = Color(0.35, 0.26, 0.08, 0.14)
 
-[node name="CreaseHighlight2" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="CreaseHighlight2" type="ColorRect" parent="ShopPanel/PaperDetailsOverlay" unique_id=1287872339]
 layout_mode = 0
 offset_left = -14.0
 offset_top = 394.0
@@ -161,7 +160,7 @@ rotation = -0.042
 mouse_filter = 2
 color = Color(1, 0.98, 0.88, 0.42)
 
-[node name="TopMaskingTape" type="Panel" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="TopMaskingTape" type="Panel" parent="ShopPanel/PaperDetailsOverlay" unique_id=1420407698]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -175,7 +174,7 @@ rotation = -0.03
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tape")
 
-[node name="BottomLeftTape" type="Panel" parent="ShopPanel/PaperDetailsOverlay"]
+[node name="BottomLeftTape" type="Panel" parent="ShopPanel/PaperDetailsOverlay" unique_id=647426435]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -189,30 +188,30 @@ rotation = 0.52
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tape")
 
-[node name="VBox" type="VBoxContainer" parent="ShopPanel"]
+[node name="VBox" type="VBoxContainer" parent="ShopPanel" unique_id=226845978]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="HeaderRow" type="HBoxContainer" parent="ShopPanel/VBox"]
+[node name="HeaderRow" type="HBoxContainer" parent="ShopPanel/VBox" unique_id=62100089]
 layout_mode = 2
 
-[node name="LeftSpacer" type="Control" parent="ShopPanel/VBox/HeaderRow"]
+[node name="LeftSpacer" type="Control" parent="ShopPanel/VBox/HeaderRow" unique_id=261604959]
 custom_minimum_size = Vector2(92, 0)
 layout_mode = 2
 
-[node name="TitleCol" type="VBoxContainer" parent="ShopPanel/VBox/HeaderRow"]
+[node name="TitleCol" type="VBoxContainer" parent="ShopPanel/VBox/HeaderRow" unique_id=565043494]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="TitleLabel" type="Label" parent="ShopPanel/VBox/HeaderRow/TitleCol"]
+[node name="TitleLabel" type="Label" parent="ShopPanel/VBox/HeaderRow/TitleCol" unique_id=335795334]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_font_sizes/font_size = 26
 text = "TALIPAPA"
 horizontal_alignment = 1
 
-[node name="StockLabel" type="Label" parent="ShopPanel/VBox/HeaderRow/TitleCol"]
+[node name="StockLabel" type="Label" parent="ShopPanel/VBox/HeaderRow/TitleCol" unique_id=1080383404]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1, 0.22, 0.48, 1)
@@ -220,7 +219,7 @@ theme_override_font_sizes/font_size = 15
 text = "Stock: 0 fish (worth ₱0)"
 horizontal_alignment = 1
 
-[node name="CloseButton" type="Button" parent="ShopPanel/VBox/HeaderRow"]
+[node name="CloseButton" type="Button" parent="ShopPanel/VBox/HeaderRow" unique_id=193235332]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(92, 32)
 layout_mode = 2
@@ -229,20 +228,20 @@ theme_override_colors/font_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_colors/font_hover_color = Color(0.45, 0.08, 0.06, 1)
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBoxFlat_close_tag")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 text = "Close (ESC)"
 
-[node name="Rule0" type="HSeparator" parent="ShopPanel/VBox"]
+[node name="Rule0" type="HSeparator" parent="ShopPanel/VBox" unique_id=1419257918]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="LinesVBox" type="VBoxContainer" parent="ShopPanel/VBox"]
+[node name="LinesVBox" type="VBoxContainer" parent="ShopPanel/VBox" unique_id=1561421059]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 1
 
-[node name="SellAllButton" type="Button" parent="ShopPanel/VBox/LinesVBox"]
+[node name="SellAllButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=2011579453]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -250,16 +249,16 @@ theme_override_colors/font_color = Color(0.09, 0.42, 0.18, 1)
 theme_override_colors/font_hover_color = Color(0.05, 0.3, 0.11, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sell_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sell_hover")
 text = "Sell All Fish (Q)"
 alignment = 0
 
-[node name="Rule1" type="HSeparator" parent="ShopPanel/VBox/LinesVBox"]
+[node name="Rule1" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=1535976488]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="BuyFuelButton" type="Button" parent="ShopPanel/VBox/LinesVBox"]
+[node name="BuyFuelButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=1899831551]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -268,17 +267,17 @@ theme_override_colors/font_hover_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_colors/font_disabled_color = Color(0.45, 0.38, 0.22, 0.48)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
 text = "Buy Fuel (R): ₱45 for +1 gas [1/3]"
 alignment = 0
 
-[node name="Rule2" type="HSeparator" parent="ShopPanel/VBox/LinesVBox"]
+[node name="Rule2" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=158905682]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="BuyHiponButton" type="Button" parent="ShopPanel/VBox/LinesVBox"]
+[node name="BuyHiponButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=159873577]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -287,17 +286,17 @@ theme_override_colors/font_hover_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_colors/font_disabled_color = Color(0.45, 0.38, 0.22, 0.48)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
 text = "Buy Paon Hipon (₱20 for 5x): Active: Kawil (Hipon: 0, Tahong: 0)"
 alignment = 0
 
-[node name="Rule3" type="HSeparator" parent="ShopPanel/VBox/LinesVBox"]
+[node name="Rule3" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=785004056]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="UpgradeRodButton" type="Button" parent="ShopPanel/VBox/LinesVBox"]
+[node name="UpgradeRodButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=750976321]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -306,17 +305,17 @@ theme_override_colors/font_hover_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_colors/font_disabled_color = Color(0.45, 0.38, 0.22, 0.48)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
 text = "Upgrade Rod: ₱400 (Longer Cast & Less Energy) [Lv 1/3]"
 alignment = 0
 
-[node name="Rule4" type="HSeparator" parent="ShopPanel/VBox/LinesVBox"]
+[node name="Rule4" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=1113486383]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="BuyTahongButton" type="Button" parent="ShopPanel/VBox/LinesVBox"]
+[node name="BuyTahongButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=1812241872]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -325,31 +324,30 @@ theme_override_colors/font_hover_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_colors/font_disabled_color = Color(0.45, 0.38, 0.22, 0.48)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
 text = "Buy Paon Tahong (₱35 for 3x): Active: Kawil (Hipon: 0, Tahong: 0)"
 alignment = 0
 
-[node name="Rule5" type="HSeparator" parent="ShopPanel/VBox/LinesVBox"]
+[node name="Rule5" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=1449196846]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
-[node name="MessageLabel" type="Label" parent="ShopPanel/VBox"]
+[node name="MessageLabel" type="Label" parent="ShopPanel/VBox" unique_id=857641727]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.16, 0.14, 1)
 theme_override_font_sizes/font_size = 14
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MoneyBox" type="PanelContainer" parent="ShopPanel/VBox"]
+[node name="MoneyBox" type="PanelContainer" parent="ShopPanel/VBox" unique_id=1515993765]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_goal_pen_box")
 
-[node name="MoneyLabel" type="Label" parent="ShopPanel/VBox/MoneyBox"]
+[node name="MoneyLabel" type="Label" parent="ShopPanel/VBox/MoneyBox" unique_id=1478094172]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.46, 0.2, 1)
