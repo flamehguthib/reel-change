@@ -331,17 +331,26 @@ position = Vector2(868, 260)
 script = ExtResource("8_talipapa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Home/Talipapa" unique_id=2000000001]
+visible = false
 position = Vector2(-3323.5122, -309.50867)
 shape = SubResource("RectangleShape2D_talipapa")
 
+[node name="E" type="AnimatedSprite2D" parent="Home/Talipapa" unique_id=1204759169]
+visible = false
+position = Vector2(-2957.2444, -397.78125)
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("21_mmd04")
+autoplay = "default"
+
 [node name="Label" type="Label" parent="Home/Talipapa" unique_id=2000000003]
 visible = false
-offset_left = -3154.079
-offset_top = -452.6942
-offset_right = -3027.079
-offset_bottom = -360.83997
+offset_left = -3141.0898
+offset_top = -422.74164
+offset_right = -2880.0898
+offset_bottom = -330.8874
 scale = Vector2(3, 3)
-text = "Press Q to open the Talipapa shop"
+theme_override_fonts/font = ExtResource("22_p3wmw")
+text = "Press           to open the Talipapa shop"
 horizontal_alignment = 1
 
 [node name="Ground" type="StaticBody2D" parent="Home" unique_id=2095665060]
