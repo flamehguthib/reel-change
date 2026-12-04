@@ -43,7 +43,7 @@ func get_current_period() -> TIME_PERIOD:
 	return TIME_SEQUENCE[current_time_index]
 	
 # Daily family living expenses (food, rice, utilities)
-var DAILY_FAMILY_EXPENSE: int = 45 + (10 * current_day)
+var DAILY_FAMILY_EXPENSE: int = 20 + (10 * current_day)
 
 # Filipino Paon (Bait) System
 var active_bait: String = "kawil" # "kawil", "hipon", "tahong"

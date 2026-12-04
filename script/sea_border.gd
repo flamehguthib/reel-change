@@ -59,7 +59,7 @@ func _attempt_sail() -> void:
 	# Only advance time when going TO open sea (not returning)
 	if not is_going_to_opensea:
 		GameState.update_time()
-		GameState.spend_money(50, "dock_fee")
+		GameState.spend_money(25, "dock_fee")
 
 	GameState.next_scene_path = target_scene_path
 	get_tree().change_scene_to_file("res://scenes/ui/loading_screen.tscn")
