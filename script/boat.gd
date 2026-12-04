@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var move_speed := 380
+@export var move_speed := 450
 @export var dismount_offset := Vector2(100, -100)
 @export var rider_offset_right := Vector2(0, 0)
 @export var rider_offset_left := Vector2(0, 0)

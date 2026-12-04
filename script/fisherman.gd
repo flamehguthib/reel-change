@@ -10,7 +10,7 @@ var walk_on_port: bool = false
 var bobber_global_pos : Vector2 = Vector2.ZERO
 
 #player stats
-var movement_speed = 500
+var movement_speed = 600
 const GRAVITY = 980
 var state = "idle"
 

@@ -127,7 +127,7 @@ func refresh_ui() -> void:
 		upgrade_rod_button.disabled = GameState.rod_level >= MAX_ROD_LEVEL or GameState.current_money < ROD_UPGRADE_COST
 
 	# 5. Buy Paon Tahong
-	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx) - Increases catch chance by 40%%!" % [
+	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx) - Increases catch chance by 4a0%%!" % [
 		TAHONG_COST, TAHONG_PACK
 	]
 	buy_tahong_button.disabled = not GameState.can_afford_paon_tahong()
