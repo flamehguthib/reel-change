@@ -13,7 +13,8 @@ var lift_force = -1080
 var fish_pos = 200.0
 var fish_target = 200.0
 var fish_timer = 0.0
-@onready var fish_height = %Fish_icon.size.y
+@onready var target_fish_icon = %Fish_icon
+@onready var fish_height = %Fish_icon.size.y + 4
 
 #difficulty (set by the fisherman based on the caught species)
 var speed_multiplier := 1.0
@@ -102,8 +103,6 @@ func check_win_loss():
 		emit_signal("finished", false)
 		GameState.consume_active_bait()
 		queue_free()	
-
-@onready var target_fish_icon = %Fish_icon
 
 func set_fish_icon(new_texture: Texture2D) -> void:
 	if target_fish_icon != null and new_texture != null:

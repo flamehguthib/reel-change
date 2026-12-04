@@ -109,7 +109,7 @@ func refresh_ui() -> void:
 	buy_fuel_button.disabled = GameState.current_gas >= GameState.max_gas or not GameState.can_afford_refuel()
 
 	# 3. Buy Paon Hipon
-	buy_hipon_button.text = "Buy Paon Hipon (₱%d for %dx) - Increases catch chance by 35%%!" % [
+	buy_hipon_button.text = "Buy Paon Hipon (₱%d for %dx) - Increases catch chance by 20%%!" % [
 		GameState.HIPON_BAIT_COST, HIPON_PACK
 	]
 	buy_hipon_button.disabled = not GameState.can_afford_paon_hipon()
@@ -127,7 +127,7 @@ func refresh_ui() -> void:
 		upgrade_rod_button.disabled = GameState.rod_level >= MAX_ROD_LEVEL or GameState.current_money < ROD_UPGRADE_COST
 
 	# 5. Buy Paon Tahong
-	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx) - Increases catch chance by 50%%!" % [
+	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx) - Increases catch chance by 40%%!" % [
 		TAHONG_COST, TAHONG_PACK
 	]
 	buy_tahong_button.disabled = not GameState.can_afford_paon_tahong()

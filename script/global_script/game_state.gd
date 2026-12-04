@@ -92,7 +92,7 @@ var weather_rolls: Array[String] = [
 	WEATHER_CLOUDY, WEATHER_STORM, WEATHER_RAIN, WEATHER_CLEAR, 
 	WEATHER_CLEAR, WEATHER_CLOUDY, WEATHER_CLEAR, WEATHER_CLOUDY
 ]
-var break_chance = 0.40
+var break_chance = 0.10
 
 # Filipino fish species
 # Each species: name, min value, max value, rarity weight (higher = more common),
@@ -880,7 +880,7 @@ func create_caught_fish(species: Dictionary) -> Dictionary:
 
 func fix_boat():
 	if current_money >= FIX_BOAT_COST:
-		break_chance = 0.20
+		break_chance = 0.5
 		current_money -= FIX_BOAT_COST
 		boat_upgrade_bought = true
 		return true 
