@@ -4,7 +4,7 @@ signal fish_bite
 signal fish_missed
 
 var bite_triggered := false
-const BASE_BITE_CHANCE := 0.40
+const BASE_BITE_CHANCE := 0.50
 
 func _ready() -> void:
 	randomize()
@@ -13,11 +13,9 @@ func _ready() -> void:
 func get_bite_chance() -> float:
 	var chance := BASE_BITE_CHANCE
 	if GameState.active_bait == "hipon":
-		chance += 0.35
+		chance += 0.20
 	elif GameState.active_bait == "tahong":
-		chance += 0.50
-	elif GameState.has_bait:
-		chance += 0.10
+		chance += 0.40
 	chance *= GameState.get_weather_bite_multiplier()
 	return clamp(chance, 0.05, 0.95)
 
