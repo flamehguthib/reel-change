@@ -138,7 +138,7 @@ const SPECIES: Array[Dictionary] = [
 		"weight": 5,
 		"speed": 1.75, "grace": 0.30,
 		"texture": preload("res://assets/fish/alimango.png"),
-		"active_times": ["night"],
+		"active_times": ["afternoon", "night"],
 		"min_kg": 0.45,
 		"max_kg": 1.10,
 	},

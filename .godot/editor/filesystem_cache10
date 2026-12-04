@@ -1,8 +1,8 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796349928
+::res://::1796365234
 ARCHITECTURE.md::TextFile::-1::1795720749::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::7035748302501140234::1790281773::1790288514::1::::<><><>0<>0<>e24970e3d095c7f15b3d2e8290ac8b24<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-README.md::TextFile::-1::1796223636::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1796360694::0::1::::<><><>0<>0<><>::
 SESSION_NOTES.md::TextFile::-1::1795720749::0::1::::<><><>0<>0<><>::
 skills-lock.json::JSON::-1::1795720749::0::1::::<><><>0<>0<><>::
 ::res://assets/::1795720749
@@ -152,13 +152,13 @@ Gear 8 - Silver_spritesheet.png::CompressedTexture2D::2812687540076673438::17957
 Gear 9 - Silver_spritesheet.png::CompressedTexture2D::1200439382336559659::1795720749::1795720749::1::::<><><>0<>0<>08cef548436ae4982d2784e25b931e88<>res://.godot/imported/Gear 9 - Silver_spritesheet.png-c199f6733e97ae38a4643d3ad1c40b39.ctex::
 Gear 10 - Silver_spritesheet.png::CompressedTexture2D::1705947601396558471::1795720749::1795720749::1::::<><><>0<>0<>9c86c6ebae8e2cb8e2e70026d2fc4f23<>res://.godot/imported/Gear 10 - Silver_spritesheet.png-f2bb66e3743abae50851df259bd5b5f5.ctex::
 Gear 11 - Silver_spritesheet.png::CompressedTexture2D::8149573496379058847::1795720749::1795720749::1::::<><><>0<>0<>331ae5116d6acd9ac6024e864a5e979c<>res://.godot/imported/Gear 11 - Silver_spritesheet.png-282fd4a178b00f28ab06fae1dcb7c2cb.ctex::
-::res://assets/fish/::1796321510
+::res://assets/fish/::1796360694
 alimango.png::CompressedTexture2D::6786348485796636892::1790288514::1790288514::1::::<><><>0<>0<>78f1166a9b6bc9bd8c867879e3a077f1<>res://.godot/imported/alimango.png-c1bf627b3ffc2cd9f3d5046e0f6e986e.ctex::
 bangus.png::CompressedTexture2D::4794748978767851939::1790288514::1790288514::1::::<><><>0<>0<>e2f540a8480e36dba295daa64ac49bf3<>res://.godot/imported/bangus.png-15df45e7c6561c82f6eb98632d096156.ctex::
 galunggong.png::CompressedTexture2D::2520401379902039677::1790288514::1790288514::1::::<><><>0<>0<>34640f59a9969e1aaafcb088379bde78<>res://.godot/imported/galunggong.png-1d7b68be89b9037a9918f819362e2114.ctex::
 lapulapu.png::CompressedTexture2D::9068802851888391989::1790288514::1790288514::1::::<><><>0<>0<>682697d001cce3910a46bab9980645a6<>res://.godot/imported/lapulapu.png-662867a136c328e01f090ca311fc4352.ctex::
 tilapia.png::CompressedTexture2D::8859358228892328050::1790288514::1790288514::1::::<><><>0<>0<>569733e35bfe74708c7a64608e5c8fc8<>res://.godot/imported/tilapia.png-b9b96f470154d5c1d1260ec878f17f7d.ctex::
-turingan.png::CompressedTexture2D::1306148493535605969::1796321461::1796321510::1::::<><><>0<>0<>52485beb4e8306d3b96c004a5fb544f9<>res://.godot/imported/turingan.png-247161326ddeeb1e9445b01b526d6e22.ctex::
+turingan.png::CompressedTexture2D::1306148493535605969::1796360694::1796360694::1::::<><><>0<>0<>52485beb4e8306d3b96c004a5fb544f9<>res://.godot/imported/turingan.png-247161326ddeeb1e9445b01b526d6e22.ctex::
 ::res://assets/fisherman/::1795740380
 casting adjust string.png::CompressedTexture2D::58159701234442612::1790281773::1790288514::1::::<><><>0<>0<>7ed9d70f8472d543aa15044ba8d032ac<>res://.godot/imported/casting adjust string.png-48a50fedcf7262b5f8b7ace5e6b37a34.ctex::
 cast_hook.png::CompressedTexture2D::5015463670294077952::1795740374::1795740380::1::::<><><>0<>0<>143be9c4566cf1dcb873a2e531a17682<>res://.godot/imported/cast_hook.png-3c976a213242546b5a02597e4a44be86.ctex::
@@ -181,8 +181,8 @@ splash.png::CompressedTexture2D::675526233167498852::1795745625::1795745470::1::
 ::res://assets/fisherman/short string casting/::1790288514
 (fishing man)casting short string.png::CompressedTexture2D::7130661211905970993::1790281773::1790288514::1::::<><><>0<>0<>efb89550029deadae161747a4fb43b1b<>res://.godot/imported/(fishing man)casting short string.png-03a1337e1629139822a3cf082a0d2a39.ctex::
 (fishing rod)casting short string.png::CompressedTexture2D::6391830870943854319::1790281773::1790288514::1::::<><><>0<>0<>5a1318bfe78f173d934dcdcdc5f464b7<>res://.godot/imported/(fishing rod)casting short string.png-fdac7065ee4954583a3f2c4e4e71a647.ctex::
-::res://assets/graduation_kid/::1796223641
-gift.png::CompressedTexture2D::1769967491575480890::1796223636::1796223641::1::::<><><>0<>0<>722a963d510c778a645f52f76f961d2e<>res://.godot/imported/gift.png-2154ce7fe12cfcafe051ccd1000114f9.ctex::
+::res://assets/graduation_kid/::1796360694
+gift.png::CompressedTexture2D::1769967491575480890::1796360694::1796360694::1::::<><><>0<>0<>722a963d510c778a645f52f76f961d2e<>res://.godot/imported/gift.png-2154ce7fe12cfcafe051ccd1000114f9.ctex::
 graduation_kid.png::CompressedTexture2D::3058885008195456511::1795720749::1795720749::1::::<><><>0<>0<>0693ae904eea20f09337a542db1d5413<>res://.godot/imported/graduation_kid.png-dac024514237d3734c0109f1093dcc6c.ctex::
 ::res://assets/Night/::1790288514
 night_1.jpg::CompressedTexture2D::7233774542371464207::1790288514::1790288514::1::::<><><>0<>0<>94816bafd7f96f5fd7519bfd28609be5<>res://.godot/imported/night_1.jpg-8a36b42057e2cedc582ea9100e9e0855.ctex::
@@ -212,7 +212,7 @@ Settings Extension (3).png::CompressedTexture2D::4489760433511162389::1790281773
 ::res://assets/sceneries/Day Extended Version Spliced/::1790288514
 33%.jpg::CompressedTexture2D::4936616535391450964::1790281773::1790288514::1::::<><><>0<>0<>b472225c7b3c13debddd604c0df2874e<>res://.godot/imported/33%.jpg-4c26bd544ddc2d67cbb6a3e3980a6246.ctex::
 66%.jpg::CompressedTexture2D::2167272088515218058::1790281773::1790288514::1::::<><><>0<>0<>478f0af3384e042c6fffe4f9a8013d39<>res://.godot/imported/66%.jpg-7f9e04f77b9b2dcac6cea75abfdb98a5.ctex::
-::res://assets/sfx/::1796349928
+::res://assets/sfx/::1796360694
 alert.wav::AudioStreamWAV::6777654331379717058::1790281773::1790288514::1::::<><><>0<>0<>cb1af620ad4911381e1578bd9c933110<>res://.godot/imported/alert.wav-3dd697df27fe09f6592f29b818e2bebf.sample::
 beach.mp3::AudioStreamMP3::2177360521510491584::1790281773::1795725589::1::::<><><>0<>0<>4095cc31794e2524265bc71a71d641c7<>res://.godot/imported/beach.mp3-13c7241ff026231abb4783a8765bb6f4.mp3str::
 boat_idle.mp3::AudioStreamMP3::784933635237080738::1790281773::1790288514::1::::<><><>0<>0<>1a427041e581b57c6114d071726dc41d<>res://.godot/imported/boat_idle.mp3-d57640198dab611f776d371bf30ce51a.mp3str::
@@ -222,15 +222,15 @@ engine_break.mp3::AudioStreamMP3::8536347202474830732::1795722124::1795722205::1
 fishing_mechanic_reel.mp3::AudioStreamMP3::2592657139138640640::1790281773::1790288514::1::::<><><>0<>0<>6ac63c94a2e40929c154ece437548744<>res://.godot/imported/fishing_mechanic_reel.mp3-42728aff4a310379ce9cfca16a32f674.mp3str::
 fish_bait.mp3::AudioStreamMP3::2038988914707741344::1790281773::1790288514::1::::<><><>0<>0<>49ab481858a2815de722c9d9a648f945<>res://.godot/imported/fish_bait.mp3-905ac3acf8fe7a9bad8dbf0276fcd0a1.mp3str::
 game_theme.mp3::AudioStreamMP3::4403855890236388951::1790281773::1795725607::1::::<><><>0<>0<>1e51b5cefa5782029706a2f74fd2c9a8<>res://.godot/imported/game_theme.mp3-6c27a1b8605c00fbfb87e8596b83d5ba.mp3str::
-lightning_strike.mp3::AudioStreamMP3::7577892846396345780::1796349928::1796349933::1::::<><><>0<>0<>ef91f3aa3f3ff57b95be47fa55fc9432<>res://.godot/imported/lightning_strike.mp3-7c778b3222826d1a2f19ac034a8e7a3f.mp3str::
+lightning_strike.mp3::AudioStreamMP3::7577892846396345780::1796360694::1796360694::1::::<><><>0<>0<>ef91f3aa3f3ff57b95be47fa55fc9432<>res://.godot/imported/lightning_strike.mp3-7c778b3222826d1a2f19ac034a8e7a3f.mp3str::
 main_menu.mp3::AudioStreamMP3::6833257020732541903::1790281773::1790288514::1::::<><><>0<>0<>68d289f583d8fa8de6d6b803d5b31522<>res://.godot/imported/main_menu.mp3-3d4fbce31c7e15596a84613333879aea.mp3str::
-rain.mp3::AudioStreamMP3::1961889397186821278::1796349928::1796349933::1::::<><><>0<>0<>6b285dae3f917ee196569a98fe2e3ac6<>res://.godot/imported/rain.mp3-1d932c90dcca0663afa2a4435182be89.mp3str::
+rain.mp3::AudioStreamMP3::1961889397186821278::1796360694::1796360694::1::::<><><>0<>0<>6b285dae3f917ee196569a98fe2e3ac6<>res://.godot/imported/rain.mp3-1d932c90dcca0663afa2a4435182be89.mp3str::
 sea_waves.mp3::AudioStreamMP3::8556743770491247170::1790281773::1795725626::1::::<><><>0<>0<>605d26f30db97e478764d8461bbdaac2<>res://.godot/imported/sea_waves.mp3-a1f66fa838250956ae490efe6551fa14.mp3str::
 select.mp3::AudioStreamMP3::1107651567017775470::1790281773::1790288514::1::::<><><>0<>0<>4a41703ddc5f9f4099d0b9e083452e34<>res://.godot/imported/select.mp3-ed3a3213d0851b25b11cdde9cfd5959d.mp3str::
-storm.mp3::AudioStreamMP3::8228001267000258864::1796349928::1796349933::1::::<><><>0<>0<>3807f055ce6539cad346d0917b37f0a5<>res://.godot/imported/storm.mp3-db57e68f341090ebbd972b4dd380bbb4.mp3str::
+storm.mp3::AudioStreamMP3::8228001267000258864::1796360694::1796360694::1::::<><><>0<>0<>3807f055ce6539cad346d0917b37f0a5<>res://.godot/imported/storm.mp3-db57e68f341090ebbd972b4dd380bbb4.mp3str::
 walk.mp3::AudioStreamMP3::197708812443805643::1790281773::1790288514::1::::<><><>0<>0<>00bddc8342a69673602994809a4cd398<>res://.godot/imported/walk.mp3-2325816e2fb5a2ecb2e5a62f8fbbfefd.mp3str::
 walking_on_port.mp3::AudioStreamMP3::7771735099783859125::1790281773::1790288514::1::::<><><>0<>0<>aca8e36c378d33ce661a760622c79ae3<>res://.godot/imported/walking_on_port.mp3-c27732511b8f901a456908fa885f76e8.mp3str::
-::res://assets/ui/::1796310122
+::res://assets/ui/::1796350285
 animated_E.png::CompressedTexture2D::1356648607631928349::1795726271::1795726280::1::::<><><>0<>0<>e640ab989bdbe3db7d04f0569c98f138<>res://.godot/imported/animated_E.png-6e381df295c1e46457a270656329569d.ctex::
 box.png::CompressedTexture2D::3886538698163322160::1795720749::1795720749::1::::<><><>0<>0<>4fe6057f9ba39cde962502241a5b695d<>res://.godot/imported/box.png-afe7582c3d9b5d2d45545f9f39b2dbe8.ctex::
 button.png::CompressedTexture2D::1980060533131901622::1790281773::1790288514::1::::<><><>0<>0<>f801d32d3cb3185c1e50d112f510792a<>res://.godot/imported/button.png-473760ec7449fb30c95f607492aecb17.ctex::
@@ -238,7 +238,7 @@ Coin_panel.png::CompressedTexture2D::8137699621688783386::1795720749::1795720749
 Day_summary.png::CompressedTexture2D::1103009001789838547::1795720749::1795720749::1::::<><><>0<>0<>617bb6650e3ab9583a27b7d1af33aa79<>res://.godot/imported/Day_summary.png-bda05b640df5090817ac6d3ccdbca844.ctex::
 E.png::CompressedTexture2D::5967117396623192797::1790281773::1790288514::1::::<><><>0<>0<>e90034858fd9b8e283b74fa633054e36<>res://.godot/imported/E.png-8267d04f6e99024839105abde34685de.ctex::
 energyicon.png::CompressedTexture2D::6578332326597004971::1795720749::1795720749::1::::<><><>0<>0<>05b6286f2c421f9aac74515b7eb2e0bd<>res://.godot/imported/energyicon.png-022cae95c8c8f17f6f3c024992ebc36b.ctex::
-E_sprite.tres::SpriteFrames::6537836578023117077::1796310122::0::1::::<><><>0<>0<><>::uid://tlf2l3rxwlm0::::res://assets/ui/animated_E.png
+E_sprite.tres::SpriteFrames::6537836578023117077::1796350285::0::1::::<><><>0<>0<><>::uid://tlf2l3rxwlm0::::res://assets/ui/animated_E.png
 fish_filelt-removebg-preview.png::CompressedTexture2D::2010991858398507306::1790281773::1790288514::1::::<><><>0<>0<>f7b3e5d445c8100f023c20f485b9e3a6<>res://.godot/imported/fish_filelt-removebg-preview.png-0c24124ebc9662d0f8a65925e65f7117.ctex::
 fish_filelt.jpg::CompressedTexture2D::5224644915570762752::1790281773::1790288514::1::::<><><>0<>0<>5203b9aaaa7b3192f9cb01a792e58097<>res://.godot/imported/fish_filelt.jpg-135682c2fe433bf43ad205925d7f45eb.ctex::
 hook_icon.png::CompressedTexture2D::8812160517538022526::1795720749::1795720749::1::::<><><>0<>0<>1ef997a49e1a79383d5add4a743c5ba8<>res://.godot/imported/hook_icon.png-3d02f164a3b6e32540f2aa6ae420005c.ctex::
@@ -249,8 +249,8 @@ shop_ui.png::CompressedTexture2D::5393041741085882091::1795720749::1795720749::1
 timecycle.png::CompressedTexture2D::7826103605945516655::1790288090::1790288678::1::::<><><>0<>0<>b8fc365cd1ca7f3cbf6b16ca1ac7816c<>res://.godot/imported/timecycle.png-bd3cc2407b1380f52a7ea343425cb20c.ctex::
 title card.png::CompressedTexture2D::440047388488496840::1795720749::1795720749::1::::<><><>0<>0<>fda0fd53b04b60e4c5b22ac84fa8db87<>res://.godot/imported/title card.png-6a4ad7a0e5cdd23bd30acafc3ebb50c2.ctex::
 warneng.png::CompressedTexture2D::3116395752510526603::1790281773::1790288514::1::::<><><>0<>0<>18ddf01048062deed35954f50f20ed7c<>res://.godot/imported/warneng.png-e70eaafb05c896d6acc76cde19ce7cf5.ctex::
-::res://fishing_game_assets/::1796313082
-ari-w9500-condensed-bold.ttf::FontFile::1519409601816983343::1790281773::1796313082::1::::<><><>0<>0<>ee8c55ed9a8a2f5960de39a93ad7cc1a<>res://.godot/imported/ari-w9500-condensed-bold.ttf-54a9cb3fab2c5b23a2674c92eeb9ef97.fontdata::
+::res://fishing_game_assets/::1796360694
+ari-w9500-condensed-bold.ttf::FontFile::1519409601816983343::1790281773::1796360694::1::::<><><>0<>0<>ee8c55ed9a8a2f5960de39a93ad7cc1a<>res://.godot/imported/ari-w9500-condensed-bold.ttf-54a9cb3fab2c5b23a2674c92eeb9ef97.fontdata::
 Font.txt::TextFile::-1::1790281773::0::1::::<><><>0<>0<><>::
 Parallax Layer 2_ Foreground Foliage.png::CompressedTexture2D::8697545143352952293::1790281773::1790288514::1::::<><><>0<>0<>257b0123ba4992f2ab3f27ea1854d1ef<>res://.godot/imported/Parallax Layer 2_ Foreground Foliage.png-1051ede454e81564f50207d6197e3a45.ctex::
 tarub.jpeg::CompressedTexture2D::3842107145103796219::1790887669::1790887669::1::::<><><>0<>0<>c587b30a687f46cc8e00dff06afe28fe<>res://.godot/imported/tarub.jpeg-fa8d7328ae28dce14c5a43b467376fbd.ctex::
@@ -278,68 +278,68 @@ Icons_18.png::CompressedTexture2D::4041578522579604341::1790281773::1790288514::
 Icons_19.png::CompressedTexture2D::877636011560535932::1790281773::1790288514::1::::<><><>0<>0<>474115367678335fa2d3501f69ec8838<>res://.godot/imported/Icons_19.png-35ddff09a6dedda52f0dff85ac6e638f.ctex::
 Icons_20.png::CompressedTexture2D::751494455902371331::1790281773::1790288514::1::::<><><>0<>0<>f4c1a2cd9197211aa55e5f5d4352f496<>res://.godot/imported/Icons_20.png-fb485b2030c25abfbfe22c207caa29ab.ctex::
 ::res://scenes/::1795720749
-::res://scenes/Fisherman/::1796309004
-boat.tscn::PackedScene::3064417712394739500::1796309004::0::1::::<><><>0<>0<><>::uid://ctgxv74ts5miy::::res://script/boat.gd<>uid://c55e0oae2q8vr::::res://scenes/minigames/boat_minigame.tscn<>uid://ljdfuf665wks::::res://assets/boat/boat_hi.png<>uid://qgf5jjlj3xun::::res://assets/boat/idle_boat_dark.png<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-energy_bar.tscn::PackedScene::307865864083897154::1796229674::0::1::::<><><>0<>0<><>::uid://bb11rcqpwa7mp::::res://script/fisherman/energy_bar.gd
-energy_bar_v2.tscn::PackedScene::6836008649586559973::1796229674::0::1::::<><><>0<>0<><>::uid://bmm57rp2npdly::::res://script/fisherman/energy_bar_v2.gd
-fisherman.tscn::PackedScene::201059441330827739::1796229653::0::1::::<><><>0<>0<><>::uid://x7xj5fom70mn::::res://script/fisherman.gd<>uid://dh0ubhxr6xwkg::::res://script/camera_2d.gd<>uid://bvhla3g00a2rq::::res://scenes/ui/pause.tscn<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://va386d0nke0x::::res://assets/fisherman/walkING FISHERMAN.png<>uid://b8neosp7w4sws::::res://assets/sceneries/rain.png<>uid://cmdsexbts5j1f::::res://assets/fisherman/long string casting/fisherman casting adjust string.png<>uid://cdpr7oxl7x5ya::::res://assets/fisherman/cast_hook.png<>uid://cnrb4f0gohhdh::::res://script/sceneries script/rain.gd<>uid://c0wb8r07lyb38::::res://assets/fisherman/ripple/ripple.png<>uid://jvh23bae5s2w::::res://assets/fisherman/ripple/splash.png<>uid://bknut2vyyx0qp::::res://assets/ui/warneng.png<>uid://qteud7dilq55::::res://script/player_script/area_2d.gd
-fishingbob.tscn::PackedScene::254099507392442007::1790288514::0::1::::<><><>0<>0<><>::uid://i4whp5vlrkuy::::res://script/fish_detect.gd
-fishing_cutscene.tscn::PackedScene::5388089255123689054::1796229656::0::1::::<><><>0<>0<><>::res://script/fishing_cutscene.gd<>uid://c4nojc5cw6y6::::res://scenes/Fisherman/fisherman.tscn
-fishing_mechanic.tscn::PackedScene::5553413158167626639::1795744706::0::1::::<><><>0<>0<><>::uid://cl8mmk0ena0vw::::res://script/fish_bar.gd<>uid://chhygku463p83::::res://fishing_game_assets/4 Icons/Icons_03.png<>uid://3we0h4ot85du::::res://assets/ui/fish_filelt-removebg-preview.png<>uid://c53mbvypqdj6h::::res://fishing_game_assets/4 Icons/Icons_04.png<>uid://bf5hwhtticujx::::res://script/ui_scripts/fishing_mechanic.gdshader<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-::res://scenes/location/::1796349928
-main_scene.tscn::PackedScene::2563535045295316081::1796349928::0::1::::<><><>0<>0<><>::uid://ccllmaf22jug7::::res://assets/sceneries/Day Extended Version Spliced/33%.jpg<>uid://bn5wuisa06wnf::::res://script/sceneries script/main_scene.gd<>uid://rk83fbji3h05::::res://script/sceneries script/home_animation.gd<>uid://f665dkpdo4o1::::res://assets/Afternoon/afternoon_1.png<>uid://543wi1tvcl2i::::res://assets/sceneries/Day Extended Version Spliced/66%.jpg<>uid://cnb1y0ckjx3js::::res://assets/Afternoon/afternoon_2.png<>uid://7tn3u7wcpgro::::res://script/spawn.gd<>uid://sir8qsldsspa::::res://script/sleep_zone.gd<>uid://o74e6igij8u6::::res://assets/Night/night_1.png<>uid://bjworn45gymki::::res://scenes/Fisherman/boat.tscn<>uid://bj4jxknn3ouec::::res://assets/Afternoon/afternoon_3.png<>uid://c7p6yg3ngofg6::::res://assets/Night/night_2_bop.png<>uid://cxgxwnd0fadow::::res://assets/Afternoon/afternoon_4.png<>uid://bsbcnsptji28::::res://scenes/ui/hud.tscn<>uid://b6by8vo4xqqgj::::res://assets/Afternoon/afternoon_5.png<>uid://ckoih5dwcgjvq::::res://script/sea_border.gd<>uid://dxu18aq33cw3p::::res://assets/Night/night_3.png<>uid://dp3egokfw7d8c::::res://assets/Afternoon/afternoon_6.png<>uid://w66n8vavl2dg::::res://assets/Night/night_4.png<>uid://4ptkpn0cvm8y::::res://assets/Night/night_5.png<>uid://cefgalhblxedd::::res://script/talipapa.gd<>uid://c3v3rs67m36fa::::res://assets/Afternoon/afternoon_7.png<>uid://bsud8dfcywf3a::::res://assets/Night/night_6.png<>uid://dwepws2hv5va1::::res://assets/Night/night_7.png<>uid://en5uttrvft4w::::res://assets/Night/night_8.png<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://bryylrgduv1kx::::res://script/sceneries script/lightning_flash.gd
-OpenSea.tscn::PackedScene::8292557682354463281::1796223629::0::1::::<><><>0<>0<><>::uid://bldcqe2lh3r::::res://script/sceneries script/open_sea.gd<>uid://b474x0lbj3dur::::res://assets/sceneries/Settings Extension (3).png<>uid://c4nojc5cw6y6::::res://scenes/Fisherman/fisherman.tscn<>uid://cr3wnspm7t0ym::::res://assets/Afternoon/Afternoon_Sea/afternoon_1_sea.png<>uid://bjworn45gymki::::res://scenes/Fisherman/boat.tscn<>uid://b7k6rua1krntj::::res://assets/Afternoon/Afternoon_Sea/afternoon_2_sea.png<>uid://bsbcnsptji28::::res://scenes/ui/hud.tscn<>uid://cvjeuqbu73to::::res://assets/Afternoon/Afternoon_Sea/afternoon_3_sea.png<>uid://ckoih5dwcgjvq::::res://script/sea_border.gd<>uid://dbwx7fk7mkobe::::res://assets/Afternoon/Afternoon_Sea/afternoon_4_sea.png<>uid://1kx4sjpff03i::::res://assets/Afternoon/Afternoon_Sea/afternoon_5_sea.png<>uid://dt5ydhmlbpbr1::::res://assets/Afternoon/Afternoon_Sea/afternoon_6_sea.png<>uid://dweebuv04mfrm::::res://assets/Night/Night_Sea/night_sea_1.png<>uid://cx6me1v503cyy::::res://script/sceneries script/open_sea_anim.gd<>uid://dkr2pqmckj2uc::::res://assets/Night/Night_Sea/night_sea_2.png<>uid://c8axosuqsaho7::::res://assets/Night/Night_Sea/night_sea_3.png<>uid://chcdgodnvhy2a::::res://assets/Night/Night_Sea/night_sea_4.png<>uid://cgysilkwb7cv6::::res://assets/Night/Night_Sea/night_sea_5.png<>uid://by4hag8chvp0j::::res://assets/Night/Night_Sea/night_sea_6.png<>uid://bryylrgduv1kx::::res://script/sceneries script/lightning_flash.gd<>uid://df8wfs78qck25::::res://scenes/ui/TaskSheetUI.tscn<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-::res://scenes/minigames/::1796223629
-boat_minigame.tscn::PackedScene::6940726257513047695::1796223629::0::1::::<><><>0<>0<><>::uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://du6jt4olflrn5::::res://script/minigame_scripts/boat_minigame/boat_minigame.gd<>uid://daldox8dnifhx::::res://script/minigame_scripts/boat_minigame/grid_container.gd<>uid://bwbtfor2xnme4::::res://assets/boat_minigame/cogs/SpriteSheets/Bronze Gear Wheels/Gear 2 - Bronze_spritesheet.png<>uid://mamwf5qgjxs7::::res://assets/boat_minigame/background/engine_background_no_border.png
-::res://scenes/ui/::1796349928
+::res://scenes/Fisherman/::1796360694
+boat.tscn::PackedScene::3064417712394739500::1796360694::0::1::::<><><>0<>0<><>::uid://ctgxv74ts5miy::::res://script/boat.gd<>uid://c55e0oae2q8vr::::res://scenes/minigames/boat_minigame.tscn<>uid://ljdfuf665wks::::res://assets/boat/boat_hi.png<>uid://qgf5jjlj3xun::::res://assets/boat/idle_boat_dark.png<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+energy_bar.tscn::PackedScene::307865864083897154::1796360694::0::1::::<><><>0<>0<><>::uid://bb11rcqpwa7mp::::res://script/fisherman/energy_bar.gd
+energy_bar_v2.tscn::PackedScene::6836008649586559973::1796360694::0::1::::<><><>0<>0<><>::uid://bmm57rp2npdly::::res://script/fisherman/energy_bar_v2.gd
+fisherman.tscn::PackedScene::201059441330827739::1796353131::0::1::::<><><>0<>0<><>::uid://x7xj5fom70mn::::res://script/fisherman.gd<>uid://dh0ubhxr6xwkg::::res://script/camera_2d.gd<>uid://bvhla3g00a2rq::::res://scenes/ui/pause.tscn<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://va386d0nke0x::::res://assets/fisherman/walkING FISHERMAN.png<>uid://b8neosp7w4sws::::res://assets/sceneries/rain.png<>uid://cmdsexbts5j1f::::res://assets/fisherman/long string casting/fisherman casting adjust string.png<>uid://cdpr7oxl7x5ya::::res://assets/fisherman/cast_hook.png<>uid://cnrb4f0gohhdh::::res://script/sceneries script/rain.gd<>uid://c0wb8r07lyb38::::res://assets/fisherman/ripple/ripple.png<>uid://jvh23bae5s2w::::res://assets/fisherman/ripple/splash.png<>uid://bknut2vyyx0qp::::res://assets/ui/warneng.png<>uid://qteud7dilq55::::res://script/player_script/area_2d.gd
+fishingbob.tscn::PackedScene::254099507392442007::1796356950::0::1::::<><><>0<>0<><>::uid://i4whp5vlrkuy::::res://script/fish_detect.gd
+fishing_cutscene.tscn::PackedScene::5388089255123689054::1796360694::0::1::::<><><>0<>0<><>::res://script/fishing_cutscene.gd<>uid://c4nojc5cw6y6::::res://scenes/Fisherman/fisherman.tscn
+fishing_mechanic.tscn::PackedScene::5553413158167626639::1796360694::0::1::::<><><>0<>0<><>::uid://cl8mmk0ena0vw::::res://script/fish_bar.gd<>uid://chhygku463p83::::res://fishing_game_assets/4 Icons/Icons_03.png<>uid://3we0h4ot85du::::res://assets/ui/fish_filelt-removebg-preview.png<>uid://c53mbvypqdj6h::::res://fishing_game_assets/4 Icons/Icons_04.png<>uid://bf5hwhtticujx::::res://script/ui_scripts/fishing_mechanic.gdshader<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+::res://scenes/location/::1796360694
+main_scene.tscn::PackedScene::2563535045295316081::1796360694::0::1::::<><><>0<>0<><>::uid://ccllmaf22jug7::::res://assets/sceneries/Day Extended Version Spliced/33%.jpg<>uid://bn5wuisa06wnf::::res://script/sceneries script/main_scene.gd<>uid://rk83fbji3h05::::res://script/sceneries script/home_animation.gd<>uid://f665dkpdo4o1::::res://assets/Afternoon/afternoon_1.png<>uid://543wi1tvcl2i::::res://assets/sceneries/Day Extended Version Spliced/66%.jpg<>uid://cnb1y0ckjx3js::::res://assets/Afternoon/afternoon_2.png<>uid://7tn3u7wcpgro::::res://script/spawn.gd<>uid://o74e6igij8u6::::res://assets/Night/night_1.png<>uid://bjworn45gymki::::res://scenes/Fisherman/boat.tscn<>uid://bj4jxknn3ouec::::res://assets/Afternoon/afternoon_3.png<>uid://c7p6yg3ngofg6::::res://assets/Night/night_2_bop.png<>uid://cxgxwnd0fadow::::res://assets/Afternoon/afternoon_4.png<>uid://bsbcnsptji28::::res://scenes/ui/hud.tscn<>uid://b6by8vo4xqqgj::::res://assets/Afternoon/afternoon_5.png<>uid://ckoih5dwcgjvq::::res://script/sea_border.gd<>uid://dxu18aq33cw3p::::res://assets/Night/night_3.png<>uid://dp3egokfw7d8c::::res://assets/Afternoon/afternoon_6.png<>uid://w66n8vavl2dg::::res://assets/Night/night_4.png<>uid://4ptkpn0cvm8y::::res://assets/Night/night_5.png<>uid://cefgalhblxedd::::res://script/talipapa.gd<>uid://c3v3rs67m36fa::::res://assets/Afternoon/afternoon_7.png<>uid://bsud8dfcywf3a::::res://assets/Night/night_6.png<>uid://dwepws2hv5va1::::res://assets/Night/night_7.png<>uid://en5uttrvft4w::::res://assets/Night/night_8.png<>uid://dlkhc3udd77ar::::res://script/ui_scripts/sleep_menu.gd<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://bryylrgduv1kx::::res://script/sceneries script/lightning_flash.gd
+OpenSea.tscn::PackedScene::8292557682354463281::1796360694::0::1::::<><><>0<>0<><>::uid://bldcqe2lh3r::::res://script/sceneries script/open_sea.gd<>uid://b474x0lbj3dur::::res://assets/sceneries/Settings Extension (3).png<>uid://c4nojc5cw6y6::::res://scenes/Fisherman/fisherman.tscn<>uid://cr3wnspm7t0ym::::res://assets/Afternoon/Afternoon_Sea/afternoon_1_sea.png<>uid://bjworn45gymki::::res://scenes/Fisherman/boat.tscn<>uid://b7k6rua1krntj::::res://assets/Afternoon/Afternoon_Sea/afternoon_2_sea.png<>uid://bsbcnsptji28::::res://scenes/ui/hud.tscn<>uid://cvjeuqbu73to::::res://assets/Afternoon/Afternoon_Sea/afternoon_3_sea.png<>uid://ckoih5dwcgjvq::::res://script/sea_border.gd<>uid://dbwx7fk7mkobe::::res://assets/Afternoon/Afternoon_Sea/afternoon_4_sea.png<>uid://1kx4sjpff03i::::res://assets/Afternoon/Afternoon_Sea/afternoon_5_sea.png<>uid://dt5ydhmlbpbr1::::res://assets/Afternoon/Afternoon_Sea/afternoon_6_sea.png<>uid://dweebuv04mfrm::::res://assets/Night/Night_Sea/night_sea_1.png<>uid://cx6me1v503cyy::::res://script/sceneries script/open_sea_anim.gd<>uid://dkr2pqmckj2uc::::res://assets/Night/Night_Sea/night_sea_2.png<>uid://c8axosuqsaho7::::res://assets/Night/Night_Sea/night_sea_3.png<>uid://chcdgodnvhy2a::::res://assets/Night/Night_Sea/night_sea_4.png<>uid://cgysilkwb7cv6::::res://assets/Night/Night_Sea/night_sea_5.png<>uid://by4hag8chvp0j::::res://assets/Night/Night_Sea/night_sea_6.png<>uid://bryylrgduv1kx::::res://script/sceneries script/lightning_flash.gd<>uid://df8wfs78qck25::::res://scenes/ui/TaskSheetUI.tscn<>uid://c0e8hirt4sym4::::res://assets/ui/E_sprite.tres<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+::res://scenes/minigames/::1796360694
+boat_minigame.tscn::PackedScene::6940726257513047695::1796360694::0::1::::<><><>0<>0<><>::uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://du6jt4olflrn5::::res://script/minigame_scripts/boat_minigame/boat_minigame.gd<>uid://daldox8dnifhx::::res://script/minigame_scripts/boat_minigame/grid_container.gd<>uid://bwbtfor2xnme4::::res://assets/boat_minigame/cogs/SpriteSheets/Bronze Gear Wheels/Gear 2 - Bronze_spritesheet.png<>uid://mamwf5qgjxs7::::res://assets/boat_minigame/background/engine_background_no_border.png
+::res://scenes/ui/::1796360694
 character_body_2d.gd::GDScript::8494337837325850110::1795720749::0::1::::<>CharacterBody2D<><>0<>0<><>::
-controls.tscn::PackedScene::649668182521058586::1796349928::0::1::::<><><>0<>0<><>::uid://dv6fkeidgb5qf::::res://fishing_game_assets/Parallax Layer 2_ Foreground Foliage.png<>uid://blgljijux8lqm::::res://script/controls.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-credits.tscn::PackedScene::5728762874742372656::1796349928::0::1::::<><><>0<>0<><>::uid://gjfrsyug55d1::::res://assets/ui/title card.png<>uid://dg3ej8b1uta7::::res://script/credits.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-DaySummaryUI.tscn::PackedScene::265483326525077458::1796349928::0::1::::<><><>0<>0<><>::uid://caj3i54x6oo6t::::res://script/ui_scripts/day_summary_ui.gd
+controls.tscn::PackedScene::649668182521058586::1796360694::0::1::::<><><>0<>0<><>::uid://blgljijux8lqm::::res://script/controls.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://f665dkpdo4o1::::res://assets/Afternoon/afternoon_1.png
+credits.tscn::PackedScene::5728762874742372656::1796360694::0::1::::<><><>0<>0<><>::uid://gjfrsyug55d1::::res://assets/ui/title card.png<>uid://dg3ej8b1uta7::::res://script/credits.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+DaySummaryUI.tscn::PackedScene::265483326525077458::1796360694::0::1::::<><><>0<>0<><>::uid://caj3i54x6oo6t::::res://script/ui_scripts/day_summary_ui.gd
 day_summary.tscn::PackedScene::2895210401604502256::1795720749::0::1::::<><><>0<>0<><>::uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://pyknrb6rnfmp::::res://assets/ui/Day_summary.png
-defeat.tscn::PackedScene::3671611880456929835::1796223636::0::1::::<><><>0<>0<><>::uid://beuvr2ltl25j0::::res://script/defeat.gd<>uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://bjt0nh5gjt3x0::::res://assets/graduation_kid/graduation_kid.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3
+defeat.tscn::PackedScene::3671611880456929835::1796360694::0::1::::<><><>0<>0<><>::uid://beuvr2ltl25j0::::res://script/defeat.gd<>uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://bjt0nh5gjt3x0::::res://assets/graduation_kid/graduation_kid.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3
 DisplayMessage.tscn::PackedScene::3193932726507231483::1790281773::0::1::::<><><>0<>0<><>::
-hud.tscn::PackedScene::107412643109001647::1796349928::0::1::::<><><>0<>0<><>::uid://cr5qk6bx3g2gu::::res://script/hud.gd<>uid://dn67yu0wwweo5::::res://assets/ui/Coin_panel.png<>uid://dkuw0gpo5ndy2::::res://assets/ui/Peso_coin.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://c0yuf4gtvj4yp::::res://assets/ui/energyicon.png<>uid://bvmwyvs4kkyb5::::res://assets/ui/box.png<>uid://dxsw84wwgsqeg::::res://assets/ui/hook_icon.png<>uid://b1ddxshbwqt0m::::res://assets/ui/shirmp.png<>uid://dj874a83ivhe4::::res://assets/ui/mussels.png
+hud.tscn::PackedScene::107412643109001647::1796360694::0::1::::<><><>0<>0<><>::uid://cr5qk6bx3g2gu::::res://script/hud.gd<>uid://dn67yu0wwweo5::::res://assets/ui/Coin_panel.png<>uid://dkuw0gpo5ndy2::::res://assets/ui/Peso_coin.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://c0yuf4gtvj4yp::::res://assets/ui/energyicon.png<>uid://bvmwyvs4kkyb5::::res://assets/ui/box.png<>uid://dxsw84wwgsqeg::::res://assets/ui/hook_icon.png<>uid://b1ddxshbwqt0m::::res://assets/ui/shirmp.png<>uid://dj874a83ivhe4::::res://assets/ui/mussels.png
 inventory_menu.tscn::PackedScene::3929295164227247019::1795720749::0::1::::<><><>0<>0<><>::res://script/ui_scripts/inventory_menu.gd
 loading_screen.tscn::PackedScene::4976622506033433886::1795720749::0::1::::<><><>0<>0<><>::uid://cgc26pnuu28kk::::res://script/ui_scripts/loading_screen.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
-main_menu.tscn::PackedScene::554248962741255714::1796224134::0::1::::<><><>0<>0<><>::uid://cdy6lfpkwn4kh::::res://script/main_menu.gd<>uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://gjfrsyug55d1::::res://assets/ui/title card.png
-MarketOrderRow.tscn::PackedScene::-1::1796313079::0::1::::<><><>0<>0<><>::
-opening_cutscene.tscn::PackedScene::6860145180087659849::1796317166::0::1::::<><><>0<>0<><>::uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://gpfi702b0ljb::::res://scenes/ui/opening_cutscene.gd<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+main_menu.tscn::PackedScene::554248962741255714::1796360694::0::1::::<><><>0<>0<><>::uid://cdy6lfpkwn4kh::::res://script/main_menu.gd<>uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://gjfrsyug55d1::::res://assets/ui/title card.png
+MarketOrderRow.tscn::PackedScene::-1::1796360694::0::1::::<><><>0<>0<><>::uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+opening_cutscene.tscn::PackedScene::6860145180087659849::1796360694::0::1::::<><><>0<>0<><>::uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://gpfi702b0ljb::::res://script/opening_cutscene.gd<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
 pause.tscn::PackedScene::3875506412382586990::1795721918::0::1::::<><><>0<>0<><>::uid://b35nvcdjt14y::::res://script/ui_scripts/pause.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
 ReceiptRow.tscn::PackedScene::-1::1795720749::0::1::::<><><>0<>0<><>::
-sleep_menu.tscn::PackedScene::5921621268028852199::1796349928::0::1::::<><><>0<>0<><>::
-talipapa_shop.tscn::PackedScene::177987323195311424::1796323401::0::1::::<><><>0<>0<><>::uid://b3tpshop1aaaa::::res://script/ui_scripts/talipapa_shop.gd
-TaskSheetUI.tscn::PackedScene::7579676434338709772::1796313079::0::1::::<><><>0<>0<><>::uid://bnfhum7iywif7::::res://script/ui_scripts/task_sheet_ui.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
+sleep_menu.tscn::PackedScene::5921621268028852199::1796360694::0::1::::<><><>0<>0<><>::uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://sir8qsldsspa::::res://script/sleep_zone.gd
+talipapa_shop.tscn::PackedScene::177987323195311424::1796360694::0::1::::<><><>0<>0<><>::uid://b3tpshop1aaaa::::res://script/ui_scripts/talipapa_shop.gd
+TaskSheetUI.tscn::PackedScene::7579676434338709772::1796360694::0::1::::<><><>0<>0<><>::uid://bnfhum7iywif7::::res://script/ui_scripts/task_sheet_ui.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf
 transition_layer.tscn::PackedScene::3221841775636627016::1790281773::0::1::::<><><>0<>0<><>::uid://c61fgx33wirqd::::res://script/ui_scripts/transition_layer.gd
-victory.tscn::PackedScene::8043208421819432047::1796223636::0::1::::<><><>0<>0<><>::uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://bjt0nh5gjt3x0::::res://assets/graduation_kid/graduation_kid.png<>uid://vjxxghcpj0uo::::res://script/dialogue_box.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3<>uid://0hndur4jgfhy::::res://assets/graduation_kid/gift.png
-::res://script/::1796349928
-boat.gd::GDScript::6120251381973860616::1796309004::0::1::::<>CharacterBody2D<><>0<>0<><>::
+victory.tscn::PackedScene::8043208421819432047::1796360694::0::1::::<><><>0<>0<><>::uid://csxafiqr2nwnf::::res://assets/sceneries/EXTENDED VERSION - Copy.png<>uid://i8f53csglnmf::::res://assets/fisherman/idle fisherman.png<>uid://bjt0nh5gjt3x0::::res://assets/graduation_kid/graduation_kid.png<>uid://vjxxghcpj0uo::::res://script/dialogue_box.gd<>uid://vwappabsrekd::::res://fishing_game_assets/ari-w9500-condensed-bold.ttf<>uid://g3tivj46mu2j::::res://assets/audiomass-output.mp3<>uid://0hndur4jgfhy::::res://assets/graduation_kid/gift.png
+::res://script/::1796362472
+boat.gd::GDScript::6120251381973860616::1796362429::0::1::::<>CharacterBody2D<><>0<>0<><>::
 camera_2d.gd::GDScript::7703409930054969402::1790281773::0::1::::<>Camera2D<><>0<>0<><>::
-controls.gd::GDScript::3171568624332186512::1796349928::0::1::::<>Control<><>0<>0<><>::
+controls.gd::GDScript::3171568624332186512::1796360694::0::1::::<>Control<><>0<>0<><>::
 credits.gd::GDScript::224660540181221644::1795720749::0::1::::<>Control<><>0<>0<><>::
-defeat.gd::GDScript::2709770464673276523::1796349928::0::1::::<>ColorRect<><>0<>0<><>::
-dialogue_box.gd::GDScript::1493983006343690322::1796349928::0::1::::<>ColorRect<><>0<>0<><>::
-fisherman.gd::GDScript::1681817638861375817::1796324143::0::1::::<>CharacterBody2D<><>0<>0<><>::
-fishing_cutscene.gd::GDScript::5993361637669998809::1796229653::0::1::::<>Node2D<><>0<>0<><>::
-fish_bar.gd::GDScript::5613793710781342804::1795737834::0::1::::<>Control<><>0<>0<><>::
-fish_detect.gd::GDScript::622726813534097728::1790281773::0::1::::<>Area2D<><>0<>0<><>::
+defeat.gd::GDScript::2709770464673276523::1796360694::0::1::::<>ColorRect<><>0<>0<><>::
+dialogue_box.gd::GDScript::1493983006343690322::1796360694::0::1::::<>ColorRect<><>0<>0<><>::
+fisherman.gd::GDScript::1681817638861375817::1796362472::0::1::::<>CharacterBody2D<><>0<>0<><>::
+fishing_cutscene.gd::GDScript::5993361637669998809::1796360694::0::1::::<>Node2D<><>0<>0<><>::
+fish_bar.gd::GDScript::5613793710781342804::1796360694::0::1::::<>Control<><>0<>0<><>::
+fish_detect.gd::GDScript::622726813534097728::1796360694::0::1::::<>Area2D<><>0<>0<><>::
 forage_area.gd::GDScript::3233373388556738705::1790281773::0::1::::<>Area2D<><>0<>0<><>::
 fuel_station.gd::GDScript::6373226406110926324::1790281773::0::1::::<>Node2D<><>0<>0<><>::
-hud.gd::GDScript::6028974002529216604::1796349928::0::1::::<>CanvasLayer<><>0<>0<><>::
+hud.gd::GDScript::6028974002529216604::1796360694::0::1::::<>CanvasLayer<><>0<>0<><>::
 main_menu.gd::GDScript::5034855121179563543::1795720749::0::1::::<>Control<><>0<>0<><>::
-opening_cutscene.gd::GDScript::452418320050565847::1796349928::0::1::::<>ColorRect<><>0<>0<><>::
-sea_border.gd::GDScript::5504130910160245326::1796324922::0::1::::<>Area2D<><>0<>0<><>::
-sleep_zone.gd::GDScript::1281006196277561830::1796349928::0::1::::<>Node2D<><>0<>0<><>::
+opening_cutscene.gd::GDScript::452418320050565847::1796360694::0::1::::<>ColorRect<><>0<>0<><>::
+sea_border.gd::GDScript::5504130910160245326::1796360694::0::1::::<>Area2D<><>0<>0<><>::
+sleep_zone.gd::GDScript::1281006196277561830::1796360694::0::1::::<>CanvasLayer<><>0<>0<><>::
 spawn.gd::GDScript::2286106597783066432::1795724509::0::1::::<>Marker2D<><>0<>0<><>::
-talipapa.gd::GDScript::5064283521296755649::1796317444::0::1::::<>Area2D<><>0<>0<><>::
+talipapa.gd::GDScript::5064283521296755649::1796360694::0::1::::<>Area2D<><>0<>0<><>::
 victory.gd::GDScript::4118849509166069223::1790281773::0::1::::<><><>0<>0<><>::
-::res://script/fisherman/::1796309002
-energy_bar.gd::GDScript::2511892479719538023::1796309002::0::1::::<>Control<><>0<>0<><>::
-energy_bar_v2.gd::GDScript::3255338912899898498::1796229653::0::1::::<>Control<><>0<>0<><>::
-::res://script/global_script/::1796349928
+::res://script/fisherman/::1796360694
+energy_bar.gd::GDScript::2511892479719538023::1796360694::0::1::::<>Control<><>0<>0<><>::
+energy_bar_v2.gd::GDScript::3255338912899898498::1796360694::0::1::::<>Control<><>0<>0<><>::
+::res://script/global_script/::1796360694
 events.gd::GDScript::2889311995677608553::1790281773::0::1::::<>Node<><>0<>0<><>::
-game_state.gd::GDScript::7903041953554177962::1796349928::0::1::::<>Node<><>0<>0<><>::
-sound_manager.gd::GDScript::5186472539235188009::1796349928::0::1::::<>Node<><>0<>0<><>::
+game_state.gd::GDScript::7903041953554177962::1796360694::0::1::::<>Node<><>0<>0<><>::
+sound_manager.gd::GDScript::5186472539235188009::1796360694::0::1::::<>Node<><>0<>0<><>::
 ::res://script/minigame_scripts/::1795720749
 ::res://script/minigame_scripts/boat_minigame/::1795720749
 boat_minigame.gd::GDScript::8627616562546234916::1795720749::0::1::::<>CanvasLayer<><>0<>0<><>::
@@ -347,21 +347,21 @@ cog_ui.gd::GDScript::4238121769522516237::1795720749::0::1::::CogUI<>TextureRect
 grid_container.gd::GDScript::7182178617636526793::1795720749::0::1::::<>GridContainer<><>0<>0<><>::
 ::res://script/player_script/::1795725177
 area_2d.gd::GDScript::1162523466536058258::1795725177::0::1::::<>Area2D<><>0<>0<><>::
-::res://script/sceneries script/::1796349928
-home_animation.gd::GDScript::1215908046960052812::1796349928::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
-lightning_flash.gd::GDScript::3630653845526102939::1796349928::0::1::::<>ColorRect<><>0<>0<><>::
-main_scene.gd::GDScript::3362178921356208799::1796223629::0::1::::<>Node2D<><>0<>0<><>::
-open_sea.gd::GDScript::2737752038040685::1796223629::0::1::::<>Node2D<><>0<>0<><>::
-open_sea_anim.gd::GDScript::6451917627971188416::1796223629::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
-rain.gd::GDScript::5720503563044113441::1796223629::0::1::::<>GPUParticles2D<><>0<>0<><>::
-::res://script/ui_scripts/::1796349928
-day_summary_ui.gd::GDScript::4793136750908281321::1796349928::0::1::::<>CanvasLayer<><>0<>0<><>::
-fishing_mechanic.gdshader::Shader::2799760938809129929::1796310122::0::1::::<><><>0<>0<><>::
+::res://script/sceneries script/::1796360694
+home_animation.gd::GDScript::1215908046960052812::1796360694::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
+lightning_flash.gd::GDScript::3630653845526102939::1796360694::0::1::::<>ColorRect<><>0<>0<><>::
+main_scene.gd::GDScript::3362178921356208799::1796360694::0::1::::<>Node2D<><>0<>0<><>::
+open_sea.gd::GDScript::2737752038040685::1796360694::0::1::::<>Node2D<><>0<>0<><>::
+open_sea_anim.gd::GDScript::6451917627971188416::1796360694::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
+rain.gd::GDScript::5720503563044113441::1796360694::0::1::::<>GPUParticles2D<><>0<>0<><>::
+::res://script/ui_scripts/::1796362430
+day_summary_ui.gd::GDScript::4793136750908281321::1796360694::0::1::::<>CanvasLayer<><>0<>0<><>::
+fishing_mechanic.gdshader::Shader::2799760938809129929::1796350285::0::1::::<><><>0<>0<><>::
 inventory.gd::GDScript::5174412816080105919::1795720749::0::1::::<>CanvasLayer<><>0<>0<><>::
 inventory_menu.gd::GDScript::2937722712947564474::1795720749::0::1::::<>CanvasLayer<><>0<>0<><>::
 loading_screen.gd::GDScript::5199798712007506746::1795720749::0::1::::<>Control<><>0<>0<><>::
-pause.gd::GDScript::129837252084536674::1796310727::0::1::::<>CanvasLayer<><>0<>0<><>::
-sleep_menu.gd::GDScript::7952413200866934561::1796349928::0::1::::<>Node2D<><>0<>0<><>::
-talipapa_shop.gd::GDScript::4391874772073917568::1796311849::0::1::::<>CanvasLayer<><>0<>0<><>::
+pause.gd::GDScript::129837252084536674::1796360694::0::1::::<>CanvasLayer<><>0<>0<><>::
+sleep_menu.gd::GDScript::7952413200866934561::1796360694::0::1::::<>Node2D<><>0<>0<><>::
+talipapa_shop.gd::GDScript::4391874772073917568::1796362430::0::1::::<>CanvasLayer<><>0<>0<><>::
 task_sheet_ui.gd::GDScript::3309658954695656730::1795720749::0::1::::<>CanvasLayer<><>0<>0<><>::
 transition_layer.gd::GDScript::7002684894091524743::1790281773::0::1::::<>CanvasLayer<><>0<>0<><>::
