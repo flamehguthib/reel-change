@@ -289,7 +289,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
-text = "Buy Paon Hipon (₱20 for 5x): Active: Kawil (Hipon: 0, Tahong: 0)"
+text = "Buy Paon Hipon (₱20 for 5x): Active: Kawil (Hipon: 0, Tahong: 0) "
 alignment = 0
 
 [node name="Rule3" type="HSeparator" parent="ShopPanel/VBox/LinesVBox" unique_id=785004056]

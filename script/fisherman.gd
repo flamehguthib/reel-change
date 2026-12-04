@@ -570,6 +570,7 @@ func _on_fish_missed() -> void:
 			$AnimationPlayer.play("invert_cast_pos")
 		state = "hook"
 		start_reel()
+		GameState.consume_active_bait()
 
 func kill_fishing_bob():
 	if fishing_bob != null:

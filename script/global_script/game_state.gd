@@ -42,7 +42,7 @@ func get_current_period() -> TIME_PERIOD:
 	return TIME_SEQUENCE[current_time_index]
 	
 # Daily family living expenses (food, rice, utilities)
-const DAILY_FAMILY_EXPENSE: int = 35
+var DAILY_FAMILY_EXPENSE: int = 45 + (10 * current_day)
 
 # Filipino Paon (Bait) System
 var active_bait: String = "kawil" # "kawil", "hipon", "tahong"
@@ -101,7 +101,7 @@ const SPECIES: Array[Dictionary] = [
 		"weight": 35,
 		"speed": 0.9, "grace": 1.0,
 		"texture": preload("res://assets/fish/tilapia.png"),
-		"active_times": ["afternoon"],
+		"active_times": ["morning", "afternoon"],
 		"min_kg": 0.25,
 		"max_kg": 0.60,
 	},
@@ -156,7 +156,7 @@ const SPECIES: Array[Dictionary] = [
 		"weight": 10,
 		"speed": 1.3, "grace": 1,
 		"texture": preload("res://assets/fish/turingan.png"),
-		"active_times": ["morning", "night"],
+		"active_times": ["morning", "afternoon"],
 		"min_kg": 1.20,
 		"max_kg": 2.80,
 	}
@@ -176,7 +176,7 @@ func _ready() -> void:
 	current_time_index = 0
 	current_energy = max_energy
 	current_gas = max_gas
-	current_money = 2500 
+	current_money = 0
 	fish_inventory = [] # Start empty
 	active_bait = "kawil"
 	hipon_bait_count = 0
@@ -519,7 +519,6 @@ func add_fish_to_inventory(species_id: String, kg: float = -1.0) -> void:
 		"kg": final_kg,
 	})
 	total_caught += 1
-	consume_active_bait()
 
 	# Record catch immediately
 	_record_caught(species.name)
@@ -536,6 +535,8 @@ func consume_active_bait() -> void:
 		tahong_bait_count -= 1
 		if tahong_bait_count <= 0:
 			active_bait = "kawil"
+	else:
+		return
 
 func has_fish_inventory() -> bool:
 	return fish_inventory.size() > 0

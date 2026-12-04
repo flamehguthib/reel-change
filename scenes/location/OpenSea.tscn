@@ -208,15 +208,6 @@ scale = Vector2(9, 9)
 
 [node name="TaskSheetUI" parent="." unique_id=1015559653 instance=ExtResource("17_tasksheet")]
 
-[node name="WeatherOverlay" type="ColorRect" parent="." unique_id=1622611450]
-visible = false
-offset_left = -5000.0
-offset_top = -3000.0
-offset_right = 12000.0
-offset_bottom = 8000.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
 [node name="OpenSea" type="Area2D" parent="." unique_id=1931512157]
 position = Vector2(404, 882)
 collision_mask = 128
@@ -262,6 +253,15 @@ offset_bottom = -5817.2554
 scale = Vector2(30, 30)
 theme_override_fonts/font = ExtResource("23_8tcwm")
 text = "to go back home"
+
+[node name="WeatherOverlay" type="ColorRect" parent="OpenSea" unique_id=1622611450]
+visible = false
+offset_left = -5404.0
+offset_top = -3882.0
+offset_right = 11596.0
+offset_bottom = 7118.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="Boundary1" type="StaticBody2D" parent="." unique_id=1210049299]
 position = Vector2(79, 1606)

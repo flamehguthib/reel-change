@@ -108,32 +108,26 @@ func refresh_ui() -> void:
 	buy_fuel_button.disabled = GameState.current_gas >= GameState.max_gas or not GameState.can_afford_refuel()
 
 	# 3. Buy Paon Hipon
-	buy_hipon_button.text = "Buy Paon Hipon (₱%d for %dx): Active: %s (Hipon: %d, Tahong: %d)" % [
-		GameState.HIPON_BAIT_COST, HIPON_PACK,
-		GameState.active_bait.capitalize(),
-		GameState.hipon_bait_count,
-		GameState.tahong_bait_count
+	buy_hipon_button.text = "Buy Paon Hipon (₱%d for %dx) - Increases catch chance by 35%%!" % [
+		GameState.HIPON_BAIT_COST, HIPON_PACK
 	]
 	buy_hipon_button.disabled = not GameState.can_afford_paon_hipon()
 
 	# 4. Upgrade Rod
 	if GameState.rod_level >= MAX_ROD_LEVEL:
-		upgrade_rod_button.text = "Upgrade Rod: MAXED (Longer Cast & Less Energy) [Lv %d/%d]" % [
+		upgrade_rod_button.text = "Upgrade Rod: MAXED [Lv %d/%d]" % [
 			GameState.rod_level, MAX_ROD_LEVEL
 		]
 		upgrade_rod_button.disabled = true
 	else:
-		upgrade_rod_button.text = "Upgrade Rod: ₱%d (Longer Cast & Less Energy) [Lv %d/%d]" % [
+		upgrade_rod_button.text = "Upgrade Rod: ₱%d - Reduces fishing energy cost by 2 per level [Lv %d/%d]" % [
 			ROD_UPGRADE_COST, GameState.rod_level, MAX_ROD_LEVEL
 		]
 		upgrade_rod_button.disabled = GameState.rod_level >= MAX_ROD_LEVEL or GameState.current_money < ROD_UPGRADE_COST
 
 	# 5. Buy Paon Tahong
-	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx): Active: %s (Hipon: %d, Tahong: %d)" % [
-		TAHONG_COST, TAHONG_PACK,
-		GameState.active_bait.capitalize(),
-		GameState.hipon_bait_count,
-		GameState.tahong_bait_count
+	buy_tahong_button.text = "Buy Paon Tahong (₱%d for %dx) - Increases catch chance by 50%%!" % [
+		TAHONG_COST, TAHONG_PACK
 	]
 	buy_tahong_button.disabled = not GameState.can_afford_paon_tahong()
 

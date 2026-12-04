@@ -95,10 +95,12 @@ func check_win_loss():
 	if progress >= 100:
 		print("Fish Caught!")
 		emit_signal("finished", true)
+		GameState.consume_active_bait()
 		queue_free()
 	elif progress <= 0:
 		print("Fish Escaped!")
 		emit_signal("finished", false)
+		GameState.consume_active_bait()
 		queue_free()	
 
 @onready var target_fish_icon = %Fish_icon
