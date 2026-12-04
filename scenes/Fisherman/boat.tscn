@@ -258,7 +258,7 @@ text = "Press"
 unique_name_in_owner = true
 enabled = false
 
-[node name="TowPrompt" type="Label" parent="." unique_id=9991234567]
+[node name="TowPrompt" type="Label" parent="." unique_id=1401299975]
 visible = false
 offset_left = -120.0
 offset_top = -80.0
@@ -266,6 +266,6 @@ offset_right = 120.0
 offset_bottom = -50.0
 theme_override_fonts/font = ExtResource("6_2j838")
 theme_override_font_sizes/font_size = 14
-text = "Press [T] for Coast Guard Tow (-30)"
+text = "Press [C] for Coast Guard Tow (-₱30)"
 horizontal_alignment = 1
 autowrap_mode = 2

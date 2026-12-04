@@ -77,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 		tow_prompt.visible = is_out_of_gas and is_exhausted
 
 	# Tow rescue shortcut (Press T when stranded — out of gas)
-	if is_out_of_gas and Input.is_key_pressed(KEY_T) and not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down"):
+	if is_out_of_gas and Input.is_key_pressed(KEY_C) and not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down"):
 		attempt_tow_rescue()
 		return
 
