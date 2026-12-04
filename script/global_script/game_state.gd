@@ -1,5 +1,6 @@
 extends Node
 
+var boat_upgrade_bought = false
 #signals
 signal weather_change (new_weather: String)
 #scene load
@@ -74,21 +75,24 @@ var has_bait: bool = false
 var rod_level: int = 1
 var boat_level: int = 1
 const BAIT_COST: int = 30
-const ROD_UPGRADE_COST: int = 400
+var ROD_UPGRADE_COST: int = 400
 const BOAT_UPGRADE_COST: int = 600
 const MAX_ROD_LEVEL: int = 3
 const MAX_BOAT_LEVEL: int = 3
+const FIX_BOAT_COST: int = 300
 
 # Weather system
-const WEATHER_SUNNY: String = "Sunny"
+const WEATHER_CLEAR: String = "Clear"
 const WEATHER_CLOUDY: String = "Cloudy"
 const WEATHER_RAIN: String = "Rain"
 const WEATHER_STORM: String = "Storm"
-var weather: String = WEATHER_SUNNY
+var weather: String = WEATHER_CLEAR
 var weather_rolls: Array[String] = [
-	WEATHER_CLOUDY, WEATHER_SUNNY, WEATHER_RAIN, WEATHER_SUNNY,
-	WEATHER_CLOUDY, WEATHER_STORM, WEATHER_RAIN, WEATHER_SUNNY
+	WEATHER_CLOUDY, WEATHER_CLEAR, WEATHER_RAIN, WEATHER_CLEAR,
+	WEATHER_CLOUDY, WEATHER_STORM, WEATHER_RAIN, WEATHER_CLEAR, 
+	WEATHER_CLEAR, WEATHER_CLOUDY, WEATHER_CLEAR, WEATHER_CLOUDY
 ]
+var break_chance = 0.40
 
 # Filipino fish species
 # Each species: name, min value, max value, rarity weight (higher = more common),
@@ -164,7 +168,7 @@ const SPECIES: Array[Dictionary] = [
 
 # Weather affects both bite chance and the value of rarer catches
 const WEATHER_BITE_MULTIPLIER: Dictionary = {
-	WEATHER_SUNNY: 1.0,
+	WEATHER_CLEAR: 1.0,
 	WEATHER_CLOUDY: 1.1,
 	WEATHER_RAIN: 1.25,
 	WEATHER_STORM: 1.5,
@@ -181,7 +185,7 @@ func _ready() -> void:
 	active_bait = "kawil"
 	hipon_bait_count = 0
 	tahong_bait_count = 0
-	weather = WEATHER_SUNNY
+	weather = WEATHER_CLEAR
 	generate_daily_contract()
 	_reset_daily_ledger()
 	_init_task_sheet_state()
@@ -542,7 +546,7 @@ func has_fish_inventory() -> bool:
 	return fish_inventory.size() > 0
 
 const WEATHER_SELL_MULTIPLIER: Dictionary = {
-	WEATHER_SUNNY: 1.0,
+	WEATHER_CLEAR: 1.0,
 	WEATHER_CLOUDY: 1.1,
 	WEATHER_RAIN: 1.25,
 	WEATHER_STORM: 1.5,
@@ -755,11 +759,11 @@ func buy_bait() -> bool:
 	return false
 
 func can_upgrade_rod() -> bool:
-	return rod_level < MAX_ROD_LEVEL and current_money >= ROD_UPGRADE_COST
+	return rod_level < MAX_ROD_LEVEL and current_money >= ROD_UPGRADE_COST * rod_level
 
 func upgrade_rod() -> bool:
 	if can_upgrade_rod():
-		spend_money(ROD_UPGRADE_COST, "fishing")
+		spend_money(ROD_UPGRADE_COST * rod_level, "fishing")
 		rod_level += 1
 		return true
 	return false
@@ -781,7 +785,7 @@ func get_cast_power_multiplier() -> float:
 
 func get_rod_energy_cost() -> int:
 	# Each rod level reduces casting energy by 3, floor at 1
-	return max(1, fishing_energy_cost - 2 * (rod_level - 1))
+	return max(1, fishing_energy_cost - 3 * (rod_level - 1))
 
 func check_game_end() -> void:
 	"""Check win/lose conditions and trigger end state."""
@@ -873,3 +877,10 @@ func create_caught_fish(species: Dictionary) -> Dictionary:
 		"kg": caught_kg,
 		"value": sell_value,
 	}
+
+func fix_boat():
+	if current_money >= FIX_BOAT_COST:
+		break_chance = 0.20
+		current_money -= FIX_BOAT_COST
+		boat_upgrade_bought = true
+		return true 

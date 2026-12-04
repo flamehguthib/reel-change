@@ -24,6 +24,7 @@ const MAX_ROD_LEVEL := 3
 @onready var close_button: Button = %CloseButton
 @onready var message_label: Label = %MessageLabel
 @onready var money_label: Label = %MoneyLabel
+@onready var fix_boat_button: Button = %FixBoatButton
 
 var _msg_timer: SceneTreeTimer
 
@@ -130,7 +131,11 @@ func refresh_ui() -> void:
 		TAHONG_COST, TAHONG_PACK
 	]
 	buy_tahong_button.disabled = not GameState.can_afford_paon_tahong()
-
+	
+	# 6. Upgrade Boat
+	fix_boat_button.text = "Fix Boat: ₱300 - Reduces the breakdown chance by 50%"
+	fix_boat_button.disabled = GameState.boat_upgrade_bought == true
+	
 
 func _on_sell_all_pressed() -> void:
 	var sold_count: int = GameState.get_fish_inventory_count()
@@ -198,3 +203,11 @@ func _wire_paper_line_effects() -> void:
 			if btn.text.begins_with("→ "):
 				btn.text = btn.text.substr(2)
 		)
+
+
+func _on_fix_boat_button_pressed() -> void:
+	if GameState.fix_boat():
+		_show_message("Fixed boat for ₱300!")
+	else:
+		_show_message("Not enough money to fix boat (₱300)!")
+	refresh_ui()

@@ -24,7 +24,7 @@ const ROW_ENERGY_DRAIN_INTERVAL := 2.5 # 1 energy point per 2.5s of rowing
 @export var engine_puzzle: PackedScene
 var is_broken: bool = false 
 var active_puzzle: CanvasLayer = null
-@export_range(0.0, 1.0, 0.01) var breakdown_chance: float = 0.05
+var breakdown_chance: float = GameState.break_chance
 @export var check_interval: float = 1.0 # Seconds between each chance roll
 @export var only_roll_while_moving: bool = true
 var check_timer: float = 0.0

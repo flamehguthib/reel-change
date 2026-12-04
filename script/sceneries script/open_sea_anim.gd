@@ -30,7 +30,7 @@ func update_weather_visuals():
 			$Rain_Dim.visible = false
 			$LightningFlash.visible = (GameState.weather == "Storm")
 			$LightningFlash.set_process(GameState.weather == "Storm")
-		elif GameState.weather == "Cloudy" or GameState.weather == "Sunny":	
+		elif GameState.weather == "Cloudy" or GameState.weather == "Clear":	
 			$Rain_Dim.visible = false
 			$Storm_Dim.visible = false
 			$LightningFlash.visible = false

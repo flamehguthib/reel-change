@@ -334,6 +334,21 @@ alignment = 0
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ruled")
 
+[node name="FixBoatButton" type="Button" parent="ShopPanel/VBox/LinesVBox" unique_id=723503877]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.1, 0.22, 0.48, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.16, 0.14, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.38, 0.22, 0.48)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ink_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ink_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
+text = "Fix Boat: ₱300 - Reduces the breakdown chance by 50%"
+alignment = 0
+
 [node name="MessageLabel" type="Label" parent="ShopPanel/VBox" unique_id=857641727]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 26)
@@ -355,3 +370,5 @@ theme_override_font_sizes/font_size = 15
 text = "Money: ₱0 / ₱2500 (Goal: Daughter's Graduation Gift 🎓)"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[connection signal="pressed" from="ShopPanel/VBox/LinesVBox/FixBoatButton" to="." method="_on_fix_boat_button_pressed"]
