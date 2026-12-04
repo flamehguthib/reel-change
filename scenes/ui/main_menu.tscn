@@ -113,8 +113,8 @@ mouse_filter = 2
 script = ExtResource("1_fu7sn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1474350906]
-position = Vector2(953, 571)
-scale = Vector2(0.3120915, 0.3771242)
+position = Vector2(953, 619.5)
+scale = Vector2(0.3120915, 0.40882352)
 sprite_frames = SubResource("SpriteFrames_5tx8i")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1672290659]

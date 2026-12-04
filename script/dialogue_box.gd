@@ -103,10 +103,10 @@ func _input(event: InputEvent) -> void:
 
 		else:
 			# Move to the next dialogue line
-			current_line += 1
+	
 
 			if current_line < dialogue_lines.size():
-
+				current_line += 1
 				if current_line == 5:
 					await show_gift()
 
