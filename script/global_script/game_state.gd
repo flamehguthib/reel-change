@@ -99,7 +99,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Tilapia",
 		"min_value": 25, "max_value": 70,
 		"weight": 35,
-		"speed": 0.25, "grace": 1.0,
+		"speed": 0.9, "grace": 1.0,
 		"texture": preload("res://assets/fish/tilapia.png"),
 		"active_times": ["afternoon"],
 		"min_kg": 0.25,
@@ -110,7 +110,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Galunggong",
 		"min_value": 70, "max_value": 110,
 		"weight": 30,
-		"speed": 0.35, "grace": 1,
+		"speed": 0.95, "grace": 1,
 		"texture": preload("res://assets/fish/galunggong.png"),
 		"active_times": [],
 		"min_kg": 0.15,
@@ -121,7 +121,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Bangus",
 		"min_value": 48, "max_value": 65,
 		"weight": 18,
-		"speed": 0.5, "grace": 0.8,
+		"speed": 0.8, "grace": 0.8,
 		"texture": preload("res://assets/fish/bangus.png"),
 		"active_times": ["morning", "afternoon"],
 		"min_kg": 0.60,
@@ -132,7 +132,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Alimango",
 		"min_value": 105, "max_value": 140,
 		"weight": 5,
-		"speed": 1.55, "grace": 0.30,
+		"speed": 1.75, "grace": 0.30,
 		"texture": preload("res://assets/fish/alimango.png"),
 		"active_times": ["night"],
 		"min_kg": 0.45,
@@ -143,7 +143,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Lapu-Lapu",
 		"min_value": 145, "max_value": 185,
 		"weight": 2,
-		"speed": 1.85, "grace": 0.55,
+		"speed": 2.0, "grace": 0.55,
 		"texture": preload("res://assets/fish/lapulapu.png"),
 		"active_times": ["night"],
 		"min_kg": 2.00,
@@ -154,7 +154,7 @@ const SPECIES: Array[Dictionary] = [
 		"name": "Turingan",
 		"min_value": 70, "max_value": 90,
 		"weight": 10,
-		"speed": 1.2, "grace": 1,
+		"speed": 1.3, "grace": 1,
 		"texture": preload("res://assets/fish/turingan.png"),
 		"active_times": ["morning", "night"],
 		"min_kg": 1.20,
@@ -176,7 +176,7 @@ func _ready() -> void:
 	current_time_index = 0
 	current_energy = max_energy
 	current_gas = max_gas
-	current_money = 0
+	current_money = 2500 
 	fish_inventory = [] # Start empty
 	active_bait = "kawil"
 	hipon_bait_count = 0
@@ -497,6 +497,8 @@ func ts_claim_goal() -> void:
 		ts_goal_claimed = true
 		print("Listahan: goal P%d claimed! (wallet P%d)" % [money_goal, current_money])
 		task_sheet_changed.emit()
+		check_game_end()
+		
 
 func ts_get_open_count() -> int:
 	var c := 0
@@ -778,11 +780,11 @@ func get_cast_power_multiplier() -> float:
 
 func get_rod_energy_cost() -> int:
 	# Each rod level reduces casting energy by 3, floor at 1
-	return max(1, fishing_energy_cost - 3 * (rod_level - 1))
+	return max(1, fishing_energy_cost - 2 * (rod_level - 1))
 
 func check_game_end() -> void:
 	"""Check win/lose conditions and trigger end state."""
-	if current_day >= max_days:
+	if current_day >= max_days or ts_goal_claimed == true:
 		# Capture results BEFORE reset so end screens can display them
 		final_money = current_money
 		if current_money >= money_goal:

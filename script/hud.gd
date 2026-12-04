@@ -44,11 +44,11 @@ func _ready() -> void:
 	_build_timecycle_atlases()
 
 	if slot_kawil != null:
-		slot_kawil.pressed.connect(func(): GameState.set_active_bait("kawil"))
-	if slot_hipon != null:
-		slot_hipon.pressed.connect(func(): GameState.set_active_bait("hipon"))
+		slot_kawil.pressed.connect(func(): GameState.switch_bait("kawil"))
+	if slot_hipon != null:	
+		slot_hipon.pressed.connect(func(): GameState.switch_bait("hipon"))
 	if slot_tahong != null:
-		slot_tahong.pressed.connect(func(): GameState.set_active_bait("tahong"))
+		slot_tahong.pressed.connect(func(): GameState.switch_bait("tahong"))
 
 func _build_timecycle_atlases() -> void:
 	_timecycle_atlases.clear()
@@ -89,9 +89,8 @@ func _process(_delta: float) -> void:
 		time_label.text = "Location: %s" % zone_str
 
 	if money_label != null:
-		money_label.text = "₱%d / ₱%d" % [
+		money_label.text = "₱%d" % [
 			GameState.current_money, 
-			GameState.money_goal
 		]
 		if GameState.current_money >= GameState.money_goal:
 			money_label.add_theme_color_override("font_color", Color.GREEN)
